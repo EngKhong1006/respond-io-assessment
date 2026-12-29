@@ -103,30 +103,36 @@ I chose Hotjar because I use it in my work. It shows both the numbers and what p
 
 ### Main number
 
-**Out of 100 new users who see the empty Inbox, how many turn on automatic replies in the same visit?**
+**Out of 100 new users who reach the empty Inbox, how many set up AI Agent successfully?**
 
 ### Funnel
 
-| Step | What the user does | Event |
-|:---:|---|---|
-| 1 | Connects a channel | `channel_connected` |
-| 2 | Sees the empty Inbox | `empty_inbox_viewed` |
-| 3 | Clicks a next step | `next_step_clicked` |
-| 4 | Turns on AI Agent or a welcome message | `auto_reply_turned_on` |
+| Step | What the user does | What it tells me | Event |
+|:---:|---|---|---|
+| 1 | Opens the channel page | They want to connect | `channel_page_opened` |
+| 2 | Connects a channel successfully | Setup works for them | `channel_connected` |
+| 3 | Goes to the empty Inbox | They reach the new guide | `empty_inbox_viewed` |
+| 4 | Clicks "Set up AI Agent" | The idea interests them | `ai_agent_clicked` |
+| 5 | Turns on AI Agent successfully | They can stop waiting | `ai_agent_turned_on` |
+
+**Time to connect:** I will also check how long it takes from step 1 to step 2. A long time means people are struggling, even if they connect in the end.
 
 ### What else I will check
 
 | Hotjar tool | What I want to learn |
 |---|---|
-| **Recordings** | Do people still wait, go back or get stuck? |
-| **Heatmaps** | Do they notice and click the next step? |
+| **Recordings** | Where do people wait, go back or get stuck? |
+| **Heatmaps** | Do they notice the AI Agent button, or choose the welcome message instead? |
 | **Survey** | "Do you know what to do next?" Yes / No |
 
 ### How I will know it worked
 
 I will measure the current Inbox first, then compare it with the new one.
 
-- **It worked if** more people reach step 4, and fewer leave at step 2.
-- **It did not work if** more people click at step 3, but the same number finish step 4. The next step is easy to find, but setup is still too hard.
+| Result | What it means |
+|---|---|
+| More people reach step 5 | **It worked** |
+| Many leave at step 3 | They do not notice the guide, or it does not interest them |
+| Many click at step 4 but do not finish step 5 | They like the idea, but AI Agent setup is too hard |
 
 **What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
