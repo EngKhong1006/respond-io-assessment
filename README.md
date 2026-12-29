@@ -151,5 +151,3 @@ I would start with a small group to find problems early, then confirm the number
 - **Both reach the target:** the new Inbox worked.
 - **Few select AI Agent:** they do not notice it, or it does not interest them.
 - **Many select it but few finish:** they like the idea, but setup is too hard.
-
-**What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
