@@ -53,32 +53,26 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 
 ![The warning to delete a personal WhatsApp account](docs/evidence/1c-delete-warning.jpg)
 
-| One answer for two different accounts | The free number is only shown here |
-|---|---|
-| ![Number question](docs/evidence/1b-number-question.jpg) | ![Free number](docs/evidence/1d-free-number.jpg) |
-
 <br>
 
-### Issue 3 · Setup pages do not feel like one flow
+### Issue 3 · The same channel appears twice
 
-**Where:** Sign-up → Onboarding checklist → Channel Catalog → channel setup
+**Where:** Channel Catalog → All
 
 **What goes wrong**
-- The layout and progress style change at each step: "Step 1 of 3", then "0 of 4", then numbered tabs.
-- Checklist items show a grey tick before they are done.
-- WhatsApp and Messenger appear twice, under Business Messaging and Calls. It is not clear that one connection covers both.
+- WhatsApp and Facebook Messenger each appear twice, once for messages and again under Calls.
+- The cards look the same, and nothing says how they are different.
+- Both WhatsApp cards open the same setup page. It is not clear that one connection covers messages and calls.
 
-**Who it affects:** Every new user.
+**Who it affects:** New users choosing their first channel.
 
-**Why it matters:** They have to work out each page again, before they have seen any value.
+**Why it matters:** They have to stop and guess which card is right, or may think they need to connect twice.
 
 **Evidence:** I was not sure if I was connecting a channel for calls, messages or both.
 
-| Sign-up | Checklist | Channel Catalog |
-|---|---|---|
-| ![Sign-up](docs/evidence/3a-signup-step.webp) | ![Checklist](docs/evidence/3b-checklist.webp) | ![Channel Catalog](docs/evidence/3c-duplicate-channels.webp) |
+![Channel Catalog with the repeated WhatsApp and Messenger cards marked in red](docs/evidence/3c-duplicate-channels-marked.jpg)
 
-_Names and photos are blurred in all screenshots._
+_Red marks are mine. Names and photos are blurred in all screenshots._
 
 ---
 
@@ -88,7 +82,7 @@ _Names and photos are blurred in all screenshots._
 |:---:|---|---|---|
 | **1** | **The empty Inbox does not tell you what to do next** | **I got stuck and waited** | Any new user can land here after connecting, whichever channel they choose |
 | 2 | WhatsApp setup tells you to delete your account | I left WhatsApp | Serious, but only for people who pick WhatsApp, and I could use another channel |
-| 3 | Setup pages do not feel like one flow | Small confusion | It affects everyone, but I could continue |
+| 3 | The same channel appears twice | Small confusion | It made me pause, but I could still connect |
 
 ### I will solve Issue 1
 
