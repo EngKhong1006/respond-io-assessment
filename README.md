@@ -146,20 +146,10 @@ Out of every 10 new users who reach the empty Inbox:
 
 I would start with a small group to find problems early, then confirm the numbers with more users. In a group of 10, one person can change the result a lot.
 
-### What else I will check
+**What the result tells me**
 
-| Hotjar tool | What I want to learn |
-|---|---|
-| **Recordings** | Where do people wait, go back or get stuck? |
-| **Heatmaps** | Do they notice the AI Agent button, or choose the welcome message instead? |
-| **Survey** | "Do you know what to do next?" Yes / No |
-
-### What the result tells me
-
-| If I see this | It means |
-|---|---|
-| 5 in 10 select it and 3 in 10 finish | **It worked** |
-| Few people select it | They do not notice it, or it does not interest them |
-| Many select it but few finish | They like the idea, but setup is too hard |
+- **Both reach the target:** the new Inbox worked.
+- **Few select AI Agent:** they do not notice it, or it does not interest them.
+- **Many select it but few finish:** they like the idea, but setup is too hard.
 
 **What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
