@@ -103,19 +103,32 @@ I chose Hotjar because I use it in my work. It shows both the numbers and what p
 
 ### Main number
 
-**Out of 100 new users who reach the empty Inbox, how many set up AI Agent successfully?**
+**Out of every 10 new users who reach the empty Inbox, how many set up AI Agent successfully?**
 
 ### Funnel
 
-| Step | What the user does | What it tells me | Event |
+| Step | What the user does | Counted when | Event |
 |:---:|---|---|---|
-| 1 | Opens the channel page | They want to connect | `channel_page_opened` |
-| 2 | Connects a channel successfully | Setup works for them | `channel_connected` |
-| 3 | Goes to the empty Inbox | They reach the new guide | `empty_inbox_viewed` |
-| 4 | Clicks "Set up AI Agent" | The idea interests them | `ai_agent_clicked` |
-| 5 | Turns on AI Agent successfully | They can stop waiting | `ai_agent_turned_on` |
+| 1 | Opens the channel page | The page opens | `channel_page_viewed` |
+| 2 | Connects a channel | The "Successfully connected" message shows | `channel_connect_success` |
+| 3 | Goes to the Inbox | The empty Inbox opens | `inbox_page_viewed` |
+| 4 | Selects AI Agent | They click "Set up AI Agent" | `ai_agent_selected` |
+| 5 | Sets up AI Agent | The "AI Agent is on" message shows | `ai_agent_setup_success` |
 
-**Time to connect:** I will also check how long it takes from step 1 to step 2. A long time means people are struggling, even if they connect in the end.
+**Time to connect:** I will also check how long step 1 to step 2 takes. A long time means people are struggling, even if they connect in the end.
+
+### Target
+
+| | Today (my guess) | Working | Not working |
+|---|:---:|:---:|:---:|
+| **Select AI Agent** (step 4) | Close to 0 in 10 | **5 in 10** | 2 in 10 or fewer |
+| **Finish setup** (step 5) | Close to 0 in 10 | **3 in 10** | 1 in 10 or fewer |
+
+- **Why close to 0 today:** the empty Inbox does not explain AI Agent, so I expect few new users to find it. I would measure this first.
+- **Why 5 in 10 select it:** this is my own target. The guide is the main thing on an empty page, and it appears when the user has nothing else to do.
+- **Why 3 in 10 finish it:** on average, about [24.5% of users adopt a core feature](https://userpilot.com/blog/feature-adoption-metrics/) in SaaS products. I aim a little higher because the guide appears at the right time.
+
+I would start with a small group to find problems early, then confirm the numbers with more users. In a group of 10, one person can change the result a lot.
 
 ### What else I will check
 
@@ -125,14 +138,12 @@ I chose Hotjar because I use it in my work. It shows both the numbers and what p
 | **Heatmaps** | Do they notice the AI Agent button, or choose the welcome message instead? |
 | **Survey** | "Do you know what to do next?" Yes / No |
 
-### How I will know it worked
+### What the result tells me
 
-I will measure the current Inbox first, then compare it with the new one.
-
-| Result | What it means |
+| If I see this | It means |
 |---|---|
-| More people reach step 5 | **It worked** |
-| Many leave at step 3 | They do not notice the guide, or it does not interest them |
-| Many click at step 4 but do not finish step 5 | They like the idea, but AI Agent setup is too hard |
+| 5 in 10 select it and 3 in 10 finish | **It worked** |
+| Few people select it (step 4) | They do not notice it, or it does not interest them |
+| Many select it but few finish (step 5) | They like the idea, but setup is too hard |
 
 **What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
