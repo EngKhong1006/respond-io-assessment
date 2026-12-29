@@ -109,7 +109,18 @@ I chose Hotjar because I use it in my work. It shows both the numbers and what p
 | 4 | Selects AI Agent | They click "Set up AI Agent" | `ai_agent_selected` |
 | 5 | Sets up AI Agent | The "AI Agent is on" message shows | `ai_agent_setup_success` |
 
-**Time to connect:** I will also check how long step 1 to step 2 takes. A long time means people are struggling, even if they connect in the end.
+### How to set it up
+
+1. **Add the 5 events.** Ask a developer to add one line of code at each moment in the table. For example, when the channel page opens: `hj('event', 'channel_page_viewed')`
+2. **Test the events.** Go through the 5 steps once and check that every event shows in the recording.
+3. **Create the funnel.** In Hotjar, open Funnels, create a new one and name it "New user: connect to AI Agent".
+4. **Add the steps.** Choose the 5 events in the same order as the table.
+5. **Show new users only.** Send the sign-up date to Hotjar as a user attribute, then filter by people who signed up in the last 7 days.
+6. **Compare before and after.** Save the numbers for the current Inbox, launch the new one, then compare the same number of days.
+
+**How to read it:** find the step where most people leave, then watch the recordings of those people to see why.
+
+**Time to connect:** compare the times of event 1 and event 2 in the recordings. A long time means people are struggling, even if they connect in the end.
 
 ### Target
 
