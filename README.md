@@ -95,39 +95,50 @@ _Red marks are mine. Names and photos are blurred in all screenshots._
 
 I chose Hotjar because I use it in my work. It shows both the numbers and what people actually do.
 
-### Main number
+### How to set up the funnel
 
-**Out of every 10 new users who reach the empty Inbox, how many set up AI Agent successfully?**
+**Step 1 · Ask a developer to add these 5 events**
 
-### Funnel
+| Add it when | Code to add |
+|---|---|
+| The channel page opens | `hj('event', 'channel_page_viewed')` |
+| The channel is connected | `hj('event', 'channel_connect_success')` |
+| The Inbox opens | `hj('event', 'inbox_page_viewed')` |
+| The user clicks "Set up AI Agent" | `hj('event', 'ai_agent_selected')` |
+| AI Agent is turned on | `hj('event', 'ai_agent_setup_success')` |
 
-| Step | What the user does | Counted when | Event |
-|:---:|---|---|---|
-| 1 | Opens the channel page | The page opens | `channel_page_viewed` |
-| 2 | Connects a channel | The "Successfully connected" message shows | `channel_connect_success` |
-| 3 | Goes to the Inbox | The empty Inbox opens | `inbox_page_viewed` |
-| 4 | Selects AI Agent | They click "Set up AI Agent" | `ai_agent_selected` |
-| 5 | Sets up AI Agent | The "AI Agent is on" message shows | `ai_agent_setup_success` |
+**Step 2 · Build the funnel in Hotjar**
 
-### How to set it up
+Open **Funnels**, click **Add step**, choose **Event**, then pick the event. Do this 5 times, in this order:
 
-1. **Add the 5 events.** Ask a developer to add one line of code at each moment in the table. For example, when the channel page opens: `hj('event', 'channel_page_viewed')`
-2. **Test the events.** Go through the 5 steps once and check that every event shows in the recording.
-3. **Create the funnel.** In Hotjar, open Funnels, create a new one and name it "New user: connect to AI Agent".
-4. **Add the steps.** Choose the 5 events in the same order as the table.
-5. **Show new users only.** Send the sign-up date to Hotjar as a user attribute, then filter by people who signed up in the last 7 days.
-6. **Compare before and after.** Save the numbers for the current Inbox, launch the new one, then compare the same number of days.
+1. `channel_page_viewed`
+2. `channel_connect_success`
+3. `inbox_page_viewed`
+4. `ai_agent_selected`
+5. `ai_agent_setup_success`
 
-**How to read it:** find the step where most people leave, then watch the recordings of those people to see why.
+**Step 3 · Add filters**
 
-**Time to connect:** compare the times of event 1 and event 2 in the recordings. A long time means people are struggling, even if they connect in the end.
+Under **Filter by**, choose **new users** and set the dates.
+
+**Step 4 · Save it**
+
+Click **Add to Dashboard** and name it "New user: connect to AI Agent".
+
+**Step 5 · Build a second funnel for time to connect**
+
+Use only `channel_page_viewed` and `channel_connect_success`, then choose the **Metric only** view. It shows the average time to connect.
+
+_Hotjar only counts people who finish all the steps in one visit. Setup steps are from [Hotjar's funnel guide](https://help.hotjar.com/hc/en-us/articles/36820004382609-How-to-Use-Funnels)._
 
 ### Target
 
+Out of every 10 new users who reach the empty Inbox:
+
 | | Today (my guess) | Working | Not working |
 |---|:---:|:---:|:---:|
-| **Select AI Agent** (step 4) | Close to 0 in 10 | **5 in 10** | 2 in 10 or fewer |
-| **Finish setup** (step 5) | Close to 0 in 10 | **3 in 10** | 1 in 10 or fewer |
+| **Select AI Agent** | Close to 0 in 10 | **5 in 10** | 2 in 10 or fewer |
+| **Finish setup** | Close to 0 in 10 | **3 in 10** | 1 in 10 or fewer |
 
 - **Why close to 0 today:** the empty Inbox does not explain AI Agent, so I expect few new users to find it. I would measure this first.
 - **Why 5 in 10 select it:** this is my own target. The guide is the main thing on an empty page, and it appears when the user has nothing else to do.
@@ -148,7 +159,7 @@ I would start with a small group to find problems early, then confirm the number
 | If I see this | It means |
 |---|---|
 | 5 in 10 select it and 3 in 10 finish | **It worked** |
-| Few people select it (step 4) | They do not notice it, or it does not interest them |
-| Many select it but few finish (step 5) | They like the idea, but setup is too hard |
+| Few people select it | They do not notice it, or it does not interest them |
+| Many select it but few finish | They like the idea, but setup is too hard |
 
 **What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
