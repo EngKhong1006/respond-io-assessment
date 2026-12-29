@@ -5,23 +5,15 @@
 
 ---
 
-## Task 1 · Find the problem
+# Task 1 · Find the problem
 
 I used the free trial as a new small-business owner, from sign-up to my first reply.
 
 **My journey:** Tried WhatsApp and left → connected Facebook Messenger → waited in the Inbox → got a message → [replied](docs/evidence/5d-first-reply-sent.jpg) → wanted automatic replies
 
-### Summary
-
-| Rank | Issue | Impact on me | Why this rank |
-|---|---|---|---|
-| **1** | The empty Inbox does not tell you what to do next | **I got stuck and waited** | Any new user can land here after connecting, whichever channel they choose |
-| **2** | WhatsApp setup tells you to delete your account | I left WhatsApp | Serious, but only for people who pick WhatsApp, and I could use another channel |
-| **3** | Setup pages do not feel like one flow | Small confusion | It affects everyone, but I could continue |
-
-**I chose to fix Issue 1.** The user has done the hard part and connected a channel, but the product goes quiet just before they see any value. The tools that could help already exist. They just need to appear at the right time.
-
 ---
+
+## 1. The issues
 
 ### Issue 1 · The empty Inbox does not tell you what to do next
 
@@ -42,7 +34,7 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 |---|---|
 | ![Empty Inbox](docs/evidence/5a-inbox-looks-empty.jpg) | ![Contacts](docs/evidence/5b-contact-is-there.jpg) |
 
----
+<br>
 
 ### Issue 2 · WhatsApp setup tells you to delete your account
 
@@ -65,7 +57,7 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 |---|---|
 | ![Number question](docs/evidence/1b-number-question.jpg) | ![Free number](docs/evidence/1d-free-number.jpg) |
 
----
+<br>
 
 ### Issue 3 · Setup pages do not feel like one flow
 
@@ -90,26 +82,51 @@ _Names and photos are blurred in all screenshots._
 
 ---
 
-### How I would measure the fix
+## 2. Ranking and what I will solve
 
-**Main number:** the share of new users whose first customer gets a reply within 24 hours of connecting a channel, from them or automatically.
+| Rank | Issue | Impact on me | Why this rank |
+|:---:|---|---|---|
+| **1** | **The empty Inbox does not tell you what to do next** | **I got stuck and waited** | Any new user can land here after connecting, whichever channel they choose |
+| 2 | WhatsApp setup tells you to delete your account | I left WhatsApp | Serious, but only for people who pick WhatsApp, and I could use another channel |
+| 3 | Setup pages do not feel like one flow | Small confusion | It affects everyone, but I could continue |
 
-**Track this path in PostHog** (suggested event names)
+### I will solve Issue 1
 
-| Step | Event |
+- **Why:** the user has done the hard part and connected a channel, but the product goes quiet just before they see any value.
+- **How:** turn the empty Inbox into a guide. It tells new users they do not have to wait, and helps them set up AI Agent or a welcome message that replies when they are offline.
+
+---
+
+## 3. How I will measure it in Hotjar
+
+I chose Hotjar because I use it in my work. It shows both the numbers and what people actually do.
+
+### Main number
+
+**Out of 100 new users who see the empty Inbox, how many turn on automatic replies in the same visit?**
+
+### Funnel
+
+| Step | What the user does | Event |
+|:---:|---|---|
+| 1 | Connects a channel | `channel_connected` |
+| 2 | Sees the empty Inbox | `empty_inbox_viewed` |
+| 3 | Clicks a next step | `next_step_clicked` |
+| 4 | Turns on AI Agent or a welcome message | `auto_reply_turned_on` |
+
+### What else I will check
+
+| Hotjar tool | What I want to learn |
 |---|---|
-| 1. Connects a channel | `channel_connected` |
-| 2. Sees the empty Inbox | `empty_inbox_viewed` |
-| 3. Chooses a next step | `inbox_next_step_clicked` |
-| 4. Turns on automatic replies | `auto_reply_turned_on` |
-| 5. Gets a message | `first_message_received` |
-| 6. Customer gets a reply | `first_reply_sent` (by a person or automatic) |
+| **Recordings** | Do people still wait, go back or get stuck? |
+| **Heatmaps** | Do they notice and click the next step? |
+| **Survey** | "Do you know what to do next?" Yes / No |
 
-**Test:** show the current Inbox to half of new users and the new one to the other half.
+### How I will know it worked
 
-**It worked if**
-- More first customers get a reply within 24 hours.
-- More new users take a next step from the empty Inbox.
-- Few people turn automatic replies off again soon after turning them on.
+I will measure the current Inbox first, then compare it with the new one.
 
-I do not have the current numbers, so I would measure them first and then set a target with the team.
+- **It worked if** more people reach step 4, and fewer leave at step 2.
+- **It did not work if** more people click at step 3, but the same number finish step 4. The next step is easy to find, but setup is still too hard.
+
+**What Hotjar cannot show:** it only sees what people do in the browser. To check if customers really get a reply while the user is offline, I would use respond.io's own message data.
