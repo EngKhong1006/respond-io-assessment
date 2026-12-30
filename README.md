@@ -131,7 +131,15 @@ Use only `channel_page_viewed` and `channel_connect_success`, then choose the **
 
 _Hotjar only counts people who finish all the steps in one visit. Setup steps are from [Hotjar's funnel guide](https://help.hotjar.com/hc/en-us/articles/36820004382609-How-to-Use-Funnels)._
 
-### What counts as success
+### Benchmark: what other products get
+
+| What I looked for | What the report found | Who was measured |
+|---|---|---|
+| How many people **click** a message inside an app | [27.4%](https://info.moengage.com/hubfs/Customer%20Engagement%20Benchmarks%20Report%202025%20%282026%20and%20Beyond%29/Resilience%20Redefined%20-%202026%20Customer%20Engagement%20Benchmarks%20%28US%20Edition%29.pdf#page=9), about 3 in 10, when it is based on what the user just did | North America, Nov 2024 to Nov 2025 (MoEngage 2026, page 9) |
+| How many people **finish** a guide they chose to open | [49.3%](https://userguiding.com/our-data) and [69%](https://produktly.com/research/saas-onboarding-benchmarks-2026), about 5 to 7 in 10 | 160 guides, Aug to Oct 2026 (UserGuiding) and 34 guides, Jan to Jun 2026 (Produktly) |
+| How many new users reach their **first useful result** | [37.5%](https://userpilot.com/blog/user-activation-for-saas/), about 4 in 10 | 62 software companies (Userpilot, 2025) |
+
+### My goal
 
 Out of every 10 new users who reach the empty Inbox:
 
@@ -143,12 +151,4 @@ Out of every 10 new users who reach the empty Inbox:
 
 If the two numbers land in different rows, I go by **Finish setup**. Many clicks but few finishes means people like the idea, but setup is too hard.
 
-### Where these numbers come from
-
-| What I looked for | What the report found | Who was measured | How I used it |
-|---|---|---|---|
-| How many people **click** a message inside an app | [27.4%](https://info.moengage.com/hubfs/Customer%20Engagement%20Benchmarks%20Report%202025%20%282026%20and%20Beyond%29/Resilience%20Redefined%20-%202026%20Customer%20Engagement%20Benchmarks%20%28US%20Edition%29.pdf#page=9), about 3 in 10, when it is based on what the user just did | North America, Nov 2024 to Nov 2025 (MoEngage 2026, page 9) | 3 in 10 is normal, so fewer than 3 is a fail |
-| How many people **finish** a guide they chose to open | [49.3%](https://userguiding.com/our-data) and [69%](https://produktly.com/research/saas-onboarding-benchmarks-2026), about 5 to 7 in 10 | 160 guides, Aug to Oct 2026 (UserGuiding) and 34 guides, Jan to Jun 2026 (Produktly) | If 5 click, about 3 should finish |
-| How many new users reach their **first useful result** | [37.5%](https://userpilot.com/blog/user-activation-for-saas/), about 4 in 10 | 62 software companies (Userpilot, 2025) | 3 in 10 finishing is a realistic goal |
-
-**Why I aim for 5 clicks when 3 is normal:** those messages often interrupt people. This guide is the main thing on an empty page, when the user has nothing else to do. This part is my assumption, so I would test it first.
+**Why I aim for 5 clicks when the benchmark is 3:** messages inside an app often interrupt people. This guide is the main thing on an empty page, when the user has nothing else to do. This part is my assumption, so I would test it first.
