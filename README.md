@@ -31,11 +31,9 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 - **For the user:** the Inbox is the page they will open most often, because that is where their messages are. If it does not guide them, they may never find a better way to work.
 - **For respond.io:** new users may not see the value and leave before they find the features that would help them most.
 
-**Evidence:** I stopped here until someone messaged me. One person had already tapped "Get Started" and was in Contacts, but the Inbox still looked empty.
+**Evidence:** I stopped here and waited for someone to message me. I did not know what else I could do, and nothing on the page told me. When a message came, I still had to open the chat and send the reply myself, and I did not know how to make this easier.
 
-| The Inbox says it is empty | The new contact is already here |
-|---|---|
-| ![Empty Inbox](docs/evidence/5a-inbox-looks-empty.jpg) | ![Contacts](docs/evidence/5b-contact-is-there.jpg) |
+![The empty Inbox with no button or next step](docs/evidence/5a-inbox-looks-empty.jpg)
 
 <br>
 
