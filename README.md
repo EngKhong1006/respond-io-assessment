@@ -130,8 +130,6 @@ Click **Add to Dashboard** and name it "New user: connect to AI Agent".
 
 Use only `channel_page_viewed` and `channel_connect_success`, then choose the **Metric only** view. It shows the average time to connect.
 
-_Hotjar only counts people who finish all the funnel steps in one visit. Steps 2 to 5 are from [Hotjar's funnel guide](https://help.hotjar.com/hc/en-us/articles/36820004382609-How-to-Use-Funnels)._
-
 ### Benchmark: what other products get
 
 | What I looked for | What the report found | Who was measured |
