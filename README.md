@@ -129,10 +129,6 @@ Click **Add to Dashboard** and name it "New user: connect to AI Agent".
 
 Use only `channel_page_viewed` and `channel_connect_success`, then choose the **Metric only** view. It shows the average time to connect.
 
-**Step 6 · Check the AI Agent replies in respond.io**
-
-Hotjar cannot see these replies, because the user is offline. In respond.io, open **Reports → Conversations** and use the filter **Closed By User or AI Agent** to show only AI Agent ([guide](https://respond.io/help/dashboard-reporting/reports-conversations)). Compare that with all the chats AI Agent handled.
-
 _Hotjar only counts people who finish all the funnel steps in one visit. Steps 2 to 5 are from [Hotjar's funnel guide](https://help.hotjar.com/hc/en-us/articles/36820004382609-How-to-Use-Funnels)._
 
 ### Benchmark: what other products get
@@ -141,22 +137,19 @@ _Hotjar only counts people who finish all the funnel steps in one visit. Steps 2
 |---|---|---|
 | How many users **click** a message inside an app | [27.4%](https://info.moengage.com/hubfs/Customer%20Engagement%20Benchmarks%20Report%202025%20%282026%20and%20Beyond%29/Resilience%20Redefined%20-%202026%20Customer%20Engagement%20Benchmarks%20%28US%20Edition%29.pdf#page=9), about 3 in 10, when it is based on what the user just did | North America, Nov 2024 to Nov 2025 (MoEngage 2026, page 9) |
 | How many users **complete setup** | [19.2%](https://userpilot.com/blog/user-onboarding-metrics/) finish a full setup checklist and [37.5%](https://userpilot.com/blog/user-activation-for-saas/) reach their first useful result, about 2 to 4 in 10 | 188 software companies in 2024, 62 in 2025 (Userpilot) |
-| How often an **AI agent solves** a customer's question by itself | [61.7%](https://www.dixa.com/customer-service-benchmark-report), about 6 in 10 | 76 support teams, Jul to Sep 2026 (Dixa) |
 
 ### My goal
 
-| Result | Click "Set up AI Agent" | Complete setup | AI Agent replies successfully | What it tells me |
-|---|:---:|:---:|:---:|---|
-| **Success** | 5 or more | 3 or more | 6 or more | The new Inbox works |
-| **Not really** | 3 to 4 | 2 | 4 to 5 | It helps, but I need to improve it |
-| **Fail** | 2 or fewer | 0 to 1 | 3 or fewer | It did not solve the problem |
+Out of every 10 new users who reach the empty Inbox:
 
-- **Click** and **Complete setup** are out of 10 new users who reach the empty Inbox.
-- **AI Agent replies successfully** is out of 10 customer chats. It means the customer gets an answer and nobody from the team has to step in.
+| Result | Click "Set up AI Agent" | Complete setup | What it tells me |
+|---|:---:|:---:|---|
+| **Success** | 5 or more | 3 or more | The new Inbox works |
+| **Not really** | 3 to 4 | 2 | It helps, but I need to improve it |
+| **Fail** | 2 or fewer | 0 to 1 | It did not solve the problem |
 
-**The weakest number shows me what to fix:**
+**The weaker number shows me what to fix:**
 - **Few clicks:** people do not notice AI Agent, or do not want it.
 - **Many clicks, few setups:** setup is too hard.
-- **Many setups, few successful replies:** AI Agent needs better information about the business.
 
 **Why I aim for 5 clicks when the benchmark is 3:** messages inside an app often interrupt people. This guide is the main thing on an empty page, when the user has nothing else to do. This part is my assumption, so I would test it first.
