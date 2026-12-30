@@ -145,8 +145,6 @@ If the two numbers land in different rows, I go by **Finish setup**. Many clicks
 
 ### Where these numbers come from
 
-There is no global rule for this, and I found no public number for a button in an empty Inbox. So I looked at what recent reports measured in other products, then set my own goal.
-
 | What I looked for | What the report found | Who was measured | How I used it |
 |---|---|---|---|
 | How many people **click** a message inside an app | [27.4%](https://info.moengage.com/hubfs/Customer%20Engagement%20Benchmarks%20Report%202025%20%282026%20and%20Beyond%29/Resilience%20Redefined%20-%202026%20Customer%20Engagement%20Benchmarks%20%28US%20Edition%29.pdf#page=9), about 3 in 10, when it is based on what the user just did | North America, Nov 2024 to Nov 2025 (MoEngage 2026, page 9) | 3 in 10 is normal, so fewer than 3 is a fail |
