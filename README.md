@@ -67,7 +67,7 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 
 **Who it affects:** New users choosing their first channel.
 
-**Why it matters:** They have to stop and guess which card is right, or may think they need to connect twice.
+**Why it matters:** It adds cognitive load. They see the same channel in two categories, so they have to stop and work out if the cards are different, or may think they need to connect twice.
 
 **Evidence:** I was not sure if I was connecting a channel for calls, messages or both.
 
