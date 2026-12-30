@@ -20,13 +20,16 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 **Where:** Channel connected → Inbox with no messages
 
 **What goes wrong**
-- The Inbox only says "You can respond here once new messages arrive". There is no button or next step, so I waited and kept checking.
-- AI Agents and Workflows can reply for you, even when you are offline. The empty Inbox does not explain this. It only has a small "Create AI Agent" link in the side menu.
+- Connecting a channel works, but it leads to a dead end. The success page sends you to the Inbox, which only says "You can respond here once new messages arrive". There is no button or next step.
+- I still had to reply to everything myself, and nothing showed me a better way to work.
+- AI Agents and Workflows can reply for you, even when you are offline, but the empty Inbox does not explain this. It only has a small "Create AI Agent" link in the side menu.
 - The onboarding checklist does include AI Agents. As a new user, I did not know I could go back to it and continue.
 
 **Who it affects:** New users with no experience, especially small teams who cannot watch the Inbox all day.
 
-**Why it matters:** They cannot tell if the setup works or what to do while they wait. Respond.io may lose them before they find the features that would help them most.
+**Why it matters**
+- **For the user:** the Inbox is the page they will open most often, because that is where their messages are. If it does not guide them, they may never find a better way to work.
+- **For respond.io:** new users may not see the value and leave before they find the features that would help them most.
 
 **Evidence:** I stopped here until someone messaged me. One person had already tapped "Get Started" and was in Contacts, but the Inbox still looked empty.
 
