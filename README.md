@@ -131,23 +131,26 @@ Use only `channel_page_viewed` and `channel_connect_success`, then choose the **
 
 _Hotjar only counts people who finish all the steps in one visit. Setup steps are from [Hotjar's funnel guide](https://help.hotjar.com/hc/en-us/articles/36820004382609-How-to-Use-Funnels)._
 
-### Target
+### What counts as success
 
 Out of every 10 new users who reach the empty Inbox:
 
-| | Today (my guess) | Working | Not working |
-|---|:---:|:---:|:---:|
-| **Select AI Agent** | Close to 0 in 10 | **5 in 10** | 2 in 10 or fewer |
-| **Finish setup** | Close to 0 in 10 | **3 in 10** | 1 in 10 or fewer |
+| Result | Click "Set up AI Agent" | Finish setup | What it tells me |
+|---|:---:|:---:|---|
+| **Success** | 5 or more | 3 or more | The new Inbox works |
+| **Not really** | 3 to 4 | 2 | It helps, but I need to improve it |
+| **Fail** | 2 or fewer | 0 to 1 | The new Inbox did not solve the problem |
 
-- **Why close to 0 today:** the empty Inbox does not explain AI Agent, so I expect few new users to find it. I would measure this first.
-- **Why 5 in 10 select it:** this is my own target. The guide is the main thing on an empty page, and it appears when the user has nothing else to do.
-- **Why 3 in 10 finish it:** on average, about [24.5% of users adopt a core feature](https://userpilot.com/blog/feature-adoption-metrics/) in SaaS products. I aim a little higher because the guide appears at the right time.
+If the two numbers land in different rows, I go by **Finish setup**. Many clicks but few finishes means people like the idea, but setup is too hard.
 
-I would start with a small group to find problems early, then confirm the numbers with more users. In a group of 10, one person can change the result a lot.
+### Where these numbers come from
 
-**What the result tells me**
+There is no global rule for this, and I found no public number for a button in an empty Inbox. So I looked at what recent reports measured in other products, then set my own goal.
 
-- **Both reach the target:** the new Inbox worked.
-- **Few select AI Agent:** they do not notice it, or it does not interest them.
-- **Many select it but few finish:** they like the idea, but setup is too hard.
+| What I looked for | What the report found | Who was measured | How I used it |
+|---|---|---|---|
+| How many people **click** a message inside an app | [27.4%](https://info.moengage.com/hubfs/Customer%20Engagement%20Benchmarks%20Report%202025%20%282026%20and%20Beyond%29/Resilience%20Redefined%20-%202026%20Customer%20Engagement%20Benchmarks%20%28US%20Edition%29.pdf#page=9), about 3 in 10, when it is based on what the user just did | North America, Nov 2024 to Nov 2025 (MoEngage 2026, page 9) | 3 in 10 is normal, so fewer than 3 is a fail |
+| How many people **finish** a guide they chose to open | [49.3%](https://userguiding.com/our-data) and [69%](https://produktly.com/research/saas-onboarding-benchmarks-2026), about 5 to 7 in 10 | 160 guides, Aug to Oct 2026 (UserGuiding) and 34 guides, Jan to Jun 2026 (Produktly) | If 5 click, about 3 should finish |
+| How many new users reach their **first useful result** | [37.5%](https://userpilot.com/blog/user-activation-for-saas/), about 4 in 10 | 62 software companies (Userpilot, 2025) | 3 in 10 finishing is a realistic goal |
+
+**Why I aim for 5 clicks when 3 is normal:** those messages often interrupt people. This guide is the main thing on an empty page, when the user has nothing else to do. This part is my assumption, so I would test it first.
