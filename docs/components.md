@@ -35,7 +35,7 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 ### Button
 
 **Use it for** an action, such as "Set Up Now".
-**Do not use it for** picking one of a few choices. Use Choice group.
+**Do not use it for** picking one of a few choices. Use Radio group.
 
 | Prop | What it does |
 |---|---|
@@ -59,7 +59,7 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 | Prop | What it does |
 |---|---|
 | `title` | What the user gets, in a few words. |
-| `children` | What they can choose, such as a Choice group. |
+| `children` | What they can choose, such as a Radio group. |
 | `actions` | One or two buttons. The main one comes last, so it sits on the right. |
 | `side` | What shows in the purple panel, such as a Message preview. |
 | `inDrawer` | Use it when the card is inside a Drawer. The example goes on top and gets shorter, and the buttons fill the width. |
@@ -98,7 +98,7 @@ On a phone, put it in a Drawer. Without one, the words and buttons come first, a
 )}
 ```
 
-### Choice group
+### Radio group
 
 **Use it for** picking one of 2 to 4 short choices. They sit 2 by 2.
 **Do not use it for** more than 4 choices, long sentences, or picking more than one.
@@ -115,7 +115,7 @@ On a phone, put it in a Drawer. Without one, the words and buttons come first, a
 **States:** default, hover, focus, selected, disabled
 
 ```tsx
-<ChoiceGroup
+<RadioGroup
   label="Who takes over"
   name="takeover"
   options={[{ value: 'team', label: 'Anyone in my team' }, { value: 'me', label: 'Only me' }]}
@@ -143,4 +143,4 @@ On a phone, put it in a Drawer. Without one, the words and buttons come first, a
 <MessagePreview label="Example chat with Maya" messages={messages} />
 ```
 
-**Agent picture** is the face used inside Choice group and Message preview: `<AgentPicture look="headset" />`. The looks are `headset`, `glasses` and `bun`. Each one is an image file in `components/images`. To change a face, replace the file.
+**Agent picture** is the face used inside Radio group and Message preview: `<AgentPicture look="headset" />`. The looks are `headset`, `glasses` and `bun`. Each one is an image file in `components/images`. To change a face, replace the file.

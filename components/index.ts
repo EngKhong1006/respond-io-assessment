@@ -1,6 +1,6 @@
 export { Button, type ButtonProps } from './Button'
 export { Card, type CardProps } from './Card'
-export { ChoiceGroup, type ChoiceGroupProps } from './ChoiceGroup'
+export { RadioGroup, type RadioGroupProps } from './RadioGroup'
 export { Drawer, type DrawerProps } from './Drawer'
 export { MessagePreview, type MessagePreviewProps, type Message } from './MessagePreview'
 export { AgentPicture, type AgentLook } from './AgentPicture'

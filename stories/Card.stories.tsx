@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AgentPicture, Button, Card, ChoiceGroup, MessagePreview } from '../components'
+import { AgentPicture, Button, Card, RadioGroup, MessagePreview } from '../components'
 
 const meta = {
   title: 'Components/Card',
@@ -26,7 +26,7 @@ export const Default: Story = {}
 export const WithChoices: Story = {
   args: {
     children: (
-      <ChoiceGroup
+      <RadioGroup
         label="AI Agent"
         name="agent"
         value="sales"

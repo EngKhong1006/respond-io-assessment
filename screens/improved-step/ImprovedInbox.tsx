@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { AgentPicture, Button, Card, ChoiceGroup, MessagePreview } from '../../components'
+import { AgentPicture, Button, Card, RadioGroup, MessagePreview } from '../../components'
 import { agents, type Agent, type AgentId } from './agents'
 import { useChatPlayback } from './useChatPlayback'
 
@@ -30,7 +30,7 @@ export function ImprovedInbox({ picked, onPick, onLater, focusTitle, inDrawer }:
       }
       side={<ExampleChat key={picked} agent={agent} />}
     >
-      <ChoiceGroup
+      <RadioGroup
         label="AI Agent"
         name="agent"
         options={agents.map(({ id, title, look }) => ({ value: id, label: title, picture: look ? <AgentPicture look={look} /> : <Plus /> }))}

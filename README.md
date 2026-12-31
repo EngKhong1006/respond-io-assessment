@@ -3,6 +3,18 @@
 - **Prototype:** _link to be added_
 - **Storybook:** _link to be added_
 
+## What's in this repo
+
+| Folder | What's inside |
+|---|---|
+| [`tokens`](tokens) | Colours, spacing, corners and text |
+| [`components`](components) | The 5 reusable parts, built with the tokens |
+| [`stories`](stories) | Every state of each component, shown in Storybook |
+| [`screens`](screens) | The prototype, built with the components |
+| [`docs`](docs) | The [component guide](docs/components.md) and all pictures |
+
+The other files are only setup.
+
 ---
 
 # Task 1 · Find the problem
@@ -264,7 +276,7 @@ Respond.io does not have a fancy style. Idea C is neat and tidy, so it fits the 
 
 **After:** the user picks an AI Agent and sees how it replies.
 
-![After, the empty Inbox shows 4 choices with an example chat](docs/after/new-empty-inbox.jpg)
+![After, the empty Inbox shows 4 choices with an example chat](docs/final/new-empty-inbox.jpg)
 
 | Before | After | Why |
 |---|---|---|
@@ -275,7 +287,7 @@ Respond.io does not have a fancy style. Idea C is neat and tidy, so it fits the 
 
 **After "Set Up Later":** the user goes back to the normal empty Inbox. It now has a friendly line about AI Agent, and a button to meet it.
 
-![After "Set Up Later", the empty Inbox invites the user to meet their AI Agent while it is quiet](docs/after/set-up-later.jpg)
+![After "Set Up Later", the empty Inbox invites the user to meet their AI Agent while it is quiet](docs/final/set-up-later.jpg)
 
 **On a phone screen:** respond.io's website is even emptier there. It only says "No conversations to show". The desktop card is too much for a small screen, so I split it into 2 steps:
 1. The empty Inbox stays light, with one button: "Meet Your AI Agent".
@@ -283,7 +295,7 @@ Respond.io does not have a fancy style. Idea C is neat and tidy, so it fits the 
 
 It is one card in the code. Change a word once, and it changes on desktop and on the phone.
 
-<img src="docs/after/on-the-phone.jpg" alt="On a phone screen: before, after, and the drawer that opens from the button" width="900">
+<img src="docs/final/on-the-phone.jpg" alt="On a phone screen: before, after, and the drawer that opens from the button" width="900">
 
 <br>
 
