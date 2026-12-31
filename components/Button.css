@@ -1,0 +1,80 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-small);
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background-color var(--motion-fast), border-color var(--motion-fast);
+}
+
+.button--primary {
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+.button--primary:hover { background: var(--color-primary-dark); }
+
+.button--secondary {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.button--secondary:hover { background: var(--color-surface-muted); }
+
+/* Looks like a link, so it lines up with the text above it. */
+.button--quiet {
+  padding-inline: 0;
+  background: transparent;
+  color: var(--color-primary-dark);
+}
+.button--quiet:hover { text-decoration: underline; }
+
+.button:focus-visible {
+  outline: var(--border-width-strong) solid var(--color-primary-dark);
+  outline-offset: var(--border-width-strong);
+}
+
+.button--full { width: 100%; }
+
+.button:disabled {
+  background: var(--color-surface-muted);
+  border-color: transparent;
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.button--quiet:disabled { background: transparent; }
+
+/* Loading keeps its colour, so it looks busy and not switched off. */
+.button--primary[data-loading] {
+  background: var(--color-primary-dark);
+  color: var(--color-surface);
+  cursor: progress;
+}
+.button--secondary[data-loading] {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  cursor: progress;
+}
+
+.button--quiet[data-loading] {
+  background: transparent;
+  color: var(--color-primary-dark);
+  cursor: progress;
+}
+
+.button__spinner {
+  width: var(--size-icon);
+  height: var(--size-icon);
+  animation: button-spin calc(var(--motion-slow) * 2) linear infinite;
+}
+
+@keyframes button-spin {
+  to { transform: rotate(360deg); }
+}

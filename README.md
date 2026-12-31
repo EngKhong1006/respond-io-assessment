@@ -67,7 +67,9 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 
 **Who it affects:** New users choosing their first channel.
 
-**Why it matters:** It adds cognitive load. They see the same channel in two categories, so they have to stop and work out if the cards are different, or may think they need to connect twice.
+**Why it matters**
+- **For the user:** it adds cognitive load. They see the same channel in two categories, so they have to work out if the cards are different, or may think they need to connect twice.
+- **For respond.io:** connecting a channel is one of the first things a new user does. Comparing two cards that do the same thing makes it feel harder than it is.
 
 **Evidence:** I was not sure if I was connecting a channel for calls, messages or both.
 
@@ -87,8 +89,9 @@ _Red marks are mine. Names and photos are blurred in all screenshots._
 
 ### I will solve Issue 1
 
-- **Why:** the user has done the hard part and connected a channel, but the product goes quiet just before they see any value.
-- **How:** turn the empty Inbox into a guide. It tells new users they do not have to wait, and helps them set up AI Agent or a welcome message that replies when they are offline.
+- **Why this one:** new users who have just connected a channel land on the empty Inbox. There is no next step, so their journey stops there until a message comes in.
+- **Why not the other two:** Issue 2 only affects people who pick WhatsApp. Issue 3 adds cognitive load, but users can still connect.
+- **How:** use this quiet moment to introduce AI Agent and show its main benefit: users do not have to keep checking the Inbox themselves.
 
 ---
 
@@ -104,8 +107,8 @@ I chose Hotjar because I use it in my work. It shows both the numbers and what p
 |---|---|
 | The channel page opens | `hj('event', 'channel_page_viewed')` |
 | The channel is connected | `hj('event', 'channel_connect_success')` |
-| The Inbox opens | `hj('event', 'inbox_page_viewed')` |
-| The user clicks "Set up AI Agent" | `hj('event', 'ai_agent_selected')` |
+| The Inbox opens and it is empty | `hj('event', 'empty_inbox_viewed')` |
+| The user picks an AI Agent and clicks "Set Up Now" | `hj('event', 'ai_agent_selected')` |
 | AI Agent is turned on | `hj('event', 'ai_agent_setup_success')` |
 
 **Step 2 · Build the funnel in Hotjar**
@@ -114,7 +117,7 @@ Open **Funnels**, click **Add step**, choose **Event**, then pick the event. Do 
 
 1. `channel_page_viewed`
 2. `channel_connect_success`
-3. `inbox_page_viewed`
+3. `empty_inbox_viewed`
 4. `ai_agent_selected`
 5. `ai_agent_setup_success`
 
@@ -141,7 +144,7 @@ Use only `channel_page_viewed` and `channel_connect_success`, then choose the **
 
 Out of every 10 new users who reach the empty Inbox:
 
-| Result | Click "Set up AI Agent" | Complete setup | What it tells me |
+| Result | Choose an AI Agent | Complete setup | What it tells me |
 |---|:---:|:---:|---|
 | **Success** | 5 or more | 3 or more | The new Inbox works |
 | **Not really** | 3 to 4 | 2 | It helps, but I need to improve it |
@@ -152,3 +155,162 @@ Out of every 10 new users who reach the empty Inbox:
 - **Many clicks, few setups:** setup is too hard.
 
 **Why I aim for 5 clicks when the benchmark is 3:** messages inside an app often interrupt people. This guide is the main thing on an empty page, when the user has nothing else to do. This part is my assumption, so I would test it first.
+
+---
+
+# Task 2 · Build the fix
+
+## 1. What I looked at
+
+I looked at screens on Mobbin to answer two questions.
+
+**What do other products show when the inbox is empty?**
+
+| Product | What the empty chat area shows |
+|---|---|
+| [ManyChat](https://mobbin.com/screens/2f6ad845-07f1-474d-99ed-410474bcd143) | What the page is for, and a button to Inbox settings |
+| [HubSpot](https://mobbin.com/screens/55e0d664-417f-45d0-93ed-e8be79200ee0) | "No open conversations here" |
+| [Fresha](https://mobbin.com/screens/d3ebdb09-4dac-40cc-a00b-9988778dc656) | "No open client messages" |
+
+**What I learned:** none of the three uses this space to show how AI can reply for you. A new user is already here with nothing to do, so it is a good moment for respond.io to show AI Agent.
+
+**What does respond.io already have?**
+
+It already introduces AI Agents on the AI Agents page and in the onboarding checklist, and it has [3 ready-made templates](https://respond.io/help/ai-agents/getting-started-with-ai-agents). So the empty Inbox does not need another introduction. It should bring the templates to where the user is waiting.
+
+**How do other products let you start?**
+
+| Product | What I learned |
+|---|---|
+| [ElevenLabs](https://mobbin.com/screens/02042d42-1cb8-47ba-89d5-c8c99e719d7c) | Templates named after real jobs are easy to choose from |
+| [Chatbase](https://mobbin.com/screens/6c22e0e3-47b0-4910-aaf9-b31364015f84) | Choices on the left and an example chat on the right work well together |
+| [Base44](https://mobbin.com/screens/d226418c-149c-44a0-97a4-683ab42d9a3c) | "Create from scratch" can sit next to the templates, so nobody is forced to use one |
+
+**How do phone apps show a feature like this?**
+
+| Product | What I learned |
+|---|---|
+| [eBay](https://mobbin.com/screens/890af490-d6b5-4da7-b79c-6712b1dfd760) | A drawer at the bottom has room for a chat picture on top, and full-width buttons below |
+| [Philips Hue](https://mobbin.com/screens/c2d4a326-b722-4e73-8bfb-98e72076723e) | An empty page only needs a picture, a short message and one button |
+| [Spotify Kids](https://mobbin.com/screens/e9eb0131-8c7d-4e9d-a7f1-afa0a8ea3fe1) | A big preview changes when you tap a small face |
+
+[Research on pop-ups](https://www.nngroup.com/articles/popups/) also says not to show one before people get something from the product. So my drawer never opens by itself.
+
+**How do other products talk about their AI Agent?**
+
+| Product | What I learned |
+|---|---|
+| [HubSpot](https://www.hubspot.com/products/artificial-intelligence/ai-customer-service-agent) | Calls it "your" agent, and sells that it is always on |
+| [Tidio](https://www.tidio.com/ai-agent/) | Talks about what customers want, not about the technology |
+| [Gorgias](https://mobbin.com/screens/a68782b3-efaa-4aa5-9212-0d5761efda3a) | Shows how your own agent will reply before you turn it on |
+
+**What I learned:** say "your AI Agent", and lead with what the user gets. So my title gives the benefit: "Worry-free replies, even when you're away". The example chat then shows it happening.
+
+**What should the button in the empty Inbox say?**
+
+My first version said "Set Up AI Agent". It sounded like work, but the button only opens an example chat and 4 choices.
+
+| Source | What I learned |
+|---|---|
+| [Nielsen Norman Group](https://www.nngroup.com/articles/get-started/) | Some people only want information. A button should say exactly what comes next |
+| [Conversion Rate Experts](https://conversion-rate-experts.com/the-safe-step-principle/) | Ask for a small step first, and a bigger step when people are ready |
+| [Slite](https://mobbin.com/screens/8c35e058-9969-49de-a4a5-93fd949e8d25) | Introduces its AI with "Meet Slite Agent", like meeting a person |
+
+So the button says "Meet Your AI Agent". Only "Set Up Now" leaves the Inbox, after people have seen what an AI Agent does.
+
+<br>
+
+## 2. The 3 ideas I tried
+
+### Idea A · Meet your new teammate
+
+AI Agent has a staff card for each job it can do. Click a card to bring it to the front.
+
+![Idea A, three AI Agent staff cards above the button](docs/ideas/a-staff-card.jpg)
+
+### Idea B · Watch it reply
+
+A customer asks, and AI Agent answers while you are offline. The note shows where the answers come from.
+
+![Idea B, an example chat playing inside a phone](docs/ideas/b-watch-it-reply.jpg)
+
+### Idea C · Floating chats
+
+A short hello on the left, with example chats on the right.
+
+![Idea C, a hello beside two floating chat messages](docs/ideas/c-floating-chats.jpg)
+
+<br>
+
+## 3. The one I chose: Idea C
+
+Respond.io does not have a fancy style. Idea C is neat and tidy, so it fits the product best.
+
+**What I improved after choosing it**
+- **Choose straight away:** my first version was an introduction with a "Set up AI Agent" button. Respond.io already has that, so I replaced it with its 3 templates and "Start from scratch".
+- **Less to read:** I first used 3 big cards, but they were too much to take in. Now there are 4 small choices with no extra text, and the example chat shows what each one does.
+- **See it before you choose:** the example chat changes with each template.
+- **A story at 1 AM:** a customer writes while you are asleep, gets an answer in the same minute, and says thank you.
+- **A reply that feels human:** each AI Agent has its own name, face and friendly tone. Respond.io uses emojis for its templates, but a person fits better in a chat. A small "AI Agent" tag shows who is really replying.
+- **Purple for AI:** respond.io already uses purple on its AI Agents page, so I use it here too.
+
+<br>
+
+## 4. Before and after
+
+**Before:** the page tells you to wait, with no button or next step.
+
+![Before, the empty Inbox with no next step](docs/evidence/5a-inbox-looks-empty.jpg)
+
+**After:** the user picks an AI Agent and sees how it replies.
+
+![After, the empty Inbox shows 4 choices with an example chat](docs/after/new-empty-inbox.jpg)
+
+| Before | After | Why |
+|---|---|---|
+| "You can respond here once new messages arrive" | "Worry-free replies, even when you're away" | Shows what the user gets, instead of asking them to wait |
+| "No conversations to show" | "No chats yet. New messages will show up here." | Sounds like a start, not an error |
+| No button | "Set Up Now" and "Set Up Later" | Gives a next step, without forcing it |
+| Only a small "Create AI Agent" link in the side menu | 3 templates and "Start from scratch", each with its own example chat | New users can see what each one does before they choose |
+
+**After "Set Up Later":** the user goes back to the normal empty Inbox. It now has a friendly line about AI Agent, and a button to meet it.
+
+![After "Set Up Later", the empty Inbox invites the user to meet their AI Agent while it is quiet](docs/after/set-up-later.jpg)
+
+**On a phone screen:** respond.io's website is even emptier there. It only says "No conversations to show". The desktop card is too much for a small screen, so I split it into 2 steps:
+1. The empty Inbox stays light, with one button: "Meet Your AI Agent".
+2. The button opens a drawer with the same card. The example chat is on top, and the choices and buttons are below it, near the thumb.
+
+It is one card in the code. Change a word once, and it changes on desktop and on the phone.
+
+<img src="docs/after/on-the-phone.jpg" alt="On a phone screen: before, after, and the drawer that opens from the button" width="900">
+
+<br>
+
+## 5. Decisions and trade-offs
+
+| What I decided | What I gave up |
+|---|---|
+| Show only the 3 templates respond.io already has | No new template ideas, but nothing new for the team to build |
+| Pick Sales Person for the user at the start, so there is always a chat to see | Some people may keep it without comparing the others |
+| Remove all explanation text, so there is less to read | You have to tap a choice and watch the chat to see what it does |
+| Rename "Sales Agent" to "Sales Person" and "Support Agent" to "Customer Support", so they sound like people | They no longer match the names on respond.io's own template page |
+| Use a slightly darker purple than respond.io on buttons | Not an exact match, but the white text is easier to read |
+| Keep the example chat short, with a happy ending | It does not show what happens when AI Agent cannot answer |
+| Say "Meet Your AI Agent", not "Set Up AI Agent" | It sounds friendlier, but it does not say that people can set one up there |
+| On a phone screen, open the card from a button | The first screen is light, but people who do not tap will not see the choices or the chat |
+| On a phone screen, make the chat shorter and let it fade out | The buttons fit on most phones, but the thank-you message is hard to read |
+
+**My assumptions**
+- The user has connected a channel and has no messages yet.
+- The user can use AI Agents on their plan or trial.
+- The phone version is respond.io's website on a phone screen, not its mobile app. The website tells phone users that some features are limited, so I assume the AI Agent setup page also opens there. I have not checked this.
+- "Set Up Now" opens the setup page respond.io already has, so the prototype ends at that button.
+
+<br>
+
+## 6. What I would do next
+
+- Test it with new small-business owners, and check if they understand the 3 templates.
+- Use the Hotjar funnel from Task 1 to see how many people choose one and finish setup.
+- Show what happens when a customer asks about something else, and AI Agent passes the chat to a person.

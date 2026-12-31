@@ -1,0 +1,8 @@
+MY-CHECKLIST.md
+docs/walkthrough-notes.md
+node_modules/
+dist/
+storybook-static/
+*.log
+.DS_Store
+OVERVIEW.html

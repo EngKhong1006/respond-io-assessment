@@ -1,0 +1,5 @@
+/* Respond.io's own empty message, in its real look. Only the line and the button are new. */
+.empty { display: grid; place-content: center; justify-items: center; min-height: 100%; padding: 24px 16px; text-align: center; }
+.empty__picture { width: 300px; max-width: 80%; margin-bottom: 24px; }
+.empty__title { font-size: 18px; font-weight: 600; outline: none; }
+.empty__text { max-width: 300px; margin: 8px 0 24px; color: #626f7f; text-wrap: balance; }

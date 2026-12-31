@@ -1,0 +1,31 @@
+{
+  "name": "respond-io-assessment",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "check": "tsc --noEmit && node scripts/check-tokens.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "lucide-react": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^9.1.22",
+    "@storybook/addon-docs": "^9.1.22",
+    "@storybook/react-vite": "^9.1.22",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "storybook": "^9.1.22",
+    "storybook-addon-pseudo-states": "^9.1.22",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6"
+  }
+}
