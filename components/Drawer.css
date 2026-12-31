@@ -13,4 +13,16 @@
 }
 .drawer::backdrop { background: var(--color-text); opacity: 0.5; }
 
+/* On a wide screen it slides in from the right, and fills the height. */
+@media (min-width: 768px) {
+  .drawer {
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    border-radius: var(--radius-large) 0 0 var(--radius-large);
+    animation-name: drawer-left;
+  }
+}
+
 @keyframes drawer-up { from { transform: translateY(100%); } }
+@keyframes drawer-left { from { transform: translateX(100%); } }

@@ -33,3 +33,21 @@ export function VariantTable({ label, states, rows }: { label: string; states: s
 export function Placeholder({ children, tall }: { children: ReactNode; tall?: boolean }) {
   return <div className={`placeholder${tall ? ' placeholder--tall' : ''}`}>{children}</div>
 }
+
+/** A card with grey lines instead of real content. */
+export function SkeletonCard() {
+  return <div className="skeleton-card" aria-hidden="true"><i /><span><i /><i /></span></div>
+}
+
+/** Another story on a small screen, so a desktop and a phone fit on one page. */
+export function Screen({ name, story, width }: { name: string; story: string; width: number }) {
+  const [height, scale] = [680, 0.6]
+  return (
+    <div>
+      <p className="variants__name">{name}</p>
+      <div className="screen" style={{ width: width * scale, height: height * scale }}>
+        <iframe title={name} src={`iframe.html?id=${story}&viewMode=story`} style={{ width, height, scale }} />
+      </div>
+    </div>
+  )
+}

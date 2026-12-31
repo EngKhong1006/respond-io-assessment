@@ -91,55 +91,6 @@ After going back, move the keyboard to the Inbox title. Do it in a `useEffect`, 
 <Button loading={saving} onClick={save}>Save</Button>
 ```
 
-### Card
-
-**Use it for** one thing the user can do next, with an example of it next to it.
-**Do not use it for** lists, or two cards on one screen.
-
-| Prop | What it does |
-|---|---|
-| `title` | What the user gets, in a few words. |
-| `children` | What they can choose, such as a Radio group. |
-| `actions` | One or two buttons. The main one comes last, so it sits on the right. |
-| `side` | An example of what the user gets. Use a Preview. |
-| `inDrawer` | Use it when the card is inside a Drawer. The example goes on top and gets shorter, and the buttons fill the width. |
-| `focusTitle` | Moves the keyboard to the title. Use it when the card opens from another page. |
-
-**States:** with choices, without choices, in a drawer
-
-There is no line of text under the title. If the title needs explaining, write a clearer title.
-
-**On a phone,** put it in a Drawer. The example is then on top, so the user sees it change.
-
-```tsx
-<Card
-  title="Worry-free replies, even when you're away"
-  actions={<Button>Set Up Now</Button>}
-  side={<Preview label="Example chat" messages={messages} />}
-/>
-```
-
-### Drawer
-
-**Use it for** showing a Card on a phone after the user taps a button. It slides up from the bottom.
-**Do not use it for** desktop, or anything that opens by itself.
-
-| Prop | What it does |
-|---|---|
-| `label` | Says what the drawer is for. Only screen readers hear it. |
-| `onClose` | Runs when the user taps outside or presses Escape. Give the user a button to close it too. |
-| `children` | What is inside, such as a Card with `inDrawer`. |
-
-**States:** open. To close it, take it off the screen.
-
-```tsx
-{open && (
-  <Drawer label="Meet your AI Agent" onClose={() => setOpen(false)}>
-    <Card inDrawer title="…" actions={buttons} side={chat} />
-  </Drawer>
-)}
-```
-
 ### Radio group
 
 **Use it for** picking one of 2 to 12 short choices. They sit side by side, 2 or 3 in a row.
@@ -171,21 +122,22 @@ There is no line of text under the title. If the title needs explaining, write a
 
 ### Preview
 
-**Use it for** showing an example in the purple panel: a chat or a picture.
+**Use it for** showing an example in the purple panel: one card, a few cards, a chat or a picture.
 **Do not use it for** real chats. Nothing in it can be clicked.
 
 | Prop | What it does |
 |---|---|
 | `label` | Describes the example for screen readers. |
+| `children` | Any example, such as one card or a few cards. They sit in the middle, one below the other. |
 | `image` | A picture to show. It fills the width. On a phone, a tall picture keeps its bottom part, so put the important part there. Any shape works. Make it at least 800 pixels wide, so it stays sharp. |
-| `messages` | A chat to show. Each message has `from` (`customer` or `ai`), `name`, `text`, `time`, and optional `look` and `reaction`. |
+| `messages` | A ready-made chat to show. Each message has `from` (`customer` or `ai`), `name`, `text`, `time`, and optional `look` and `reaction`. |
 | `note` | A short line above the chat, such as "1:12 AM · You are asleep". |
 | `shown` | How many messages to show. |
 | `typing` | Shows "Typing…" for the next message. |
 
-Give it `image` or `messages`, not both.
+Give it only one of these: `children`, `image` or `messages`.
 
-**States:** picture, customer message, AI Agent message, typing, with a reaction
+**States:** one card, a few cards, picture, customer message, AI Agent message, typing, with a reaction
 
 ```tsx
 <Preview label="A shop page that shows Open now" image={shopPicture} />
@@ -193,3 +145,52 @@ Give it `image` or `messages`, not both.
 ```
 
 **Agent picture** is the face used inside Radio group and Preview: `<AgentPicture look="headset" />`. The looks are `headset`, `glasses` and `bun`. Each one is an image file in `components/images`. To change a face, replace the file.
+
+### Card
+
+**Use it for** one thing the user can do next, with an example of it next to it.
+**Do not use it for** lists, or two cards on one screen.
+
+| Prop | What it does |
+|---|---|
+| `title` | What the user gets, in a few words. |
+| `children` | What they can choose, such as a Radio group. |
+| `actions` | One or two buttons. The main one comes last, so it sits on the right. |
+| `side` | An example of what the user gets. Use a Preview. |
+| `inDrawer` | Use it when the card is inside a Drawer. The example goes on top and gets shorter, and the buttons fill the width. |
+| `focusTitle` | Moves the keyboard to the title. Use it when the card opens from another page. |
+
+**States:** with choices, without choices, in a drawer
+
+There is no line of text under the title. If the title needs explaining, write a clearer title.
+
+**On a phone,** put it in a Drawer. The example is then on top, so the user sees it change.
+
+```tsx
+<Card
+  title="Worry-free replies, even when you're away"
+  actions={<Button>Set Up Now</Button>}
+  side={<Preview label="Example chat" messages={messages} />}
+/>
+```
+
+### Drawer
+
+**Use it for** showing a Card over the page after the user taps a button. It slides up from the bottom on a phone, and in from the right on a desktop.
+**Do not use it for** anything that opens by itself, or a Card that fits on the page.
+
+| Prop | What it does |
+|---|---|
+| `label` | Says what the drawer is for. Only screen readers hear it. |
+| `onClose` | Runs when the user taps outside or presses Escape. Give the user a button to close it too. |
+| `children` | What is inside, such as a Card with `inDrawer`. |
+
+**States:** open. To close it, take it off the screen.
+
+```tsx
+{open && (
+  <Drawer label="Meet your AI Agent" onClose={() => setOpen(false)}>
+    <Card inDrawer title="…" actions={buttons} side={chat} />
+  </Drawer>
+)}
+```

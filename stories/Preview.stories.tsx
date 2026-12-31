@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Preview, type Message } from '../components'
-import { Variants } from './helpers'
+import { SkeletonCard, Variants } from './helpers'
 import website from '../screens/second-screen/images/preview-facebook.webp'
 
 const question: Message = { from: 'customer', name: 'Aina', text: 'Hi! Do you have this in size M?', time: '1:12 AM' }
@@ -15,16 +15,16 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+/** Only on the Docs page, to try the settings. It is not in the list on the left. */
+export const TryIt: Story = { tags: ['!dev'] }
 export const AllVariants: Story = {
   render: () => (
     <Variants
       items={[
-        ['AI Agent reply', <Preview label="AI Agent reply" messages={[question, { ...reply, reaction: undefined }]} />],
-        ['With a reaction', <Preview label="With a reaction" messages={[question, reply, thanks]} />],
-        ['Customer only', <Preview label="Customer only" messages={[question]} />],
-        ['Typing', <Preview label="Typing" messages={[question, reply]} shown={1} typing />],
-        ['With a note', <Preview label="With a note" note="1:12 AM · You are asleep" messages={[question, reply]} />],
+        ['One card', <Preview label="One card"><SkeletonCard /></Preview>],
+        ['A few cards', <Preview label="A few cards"><SkeletonCard /><SkeletonCard /><SkeletonCard /></Preview>],
+        ['Chat', <Preview label="Chat" note="1:12 AM · You are asleep" messages={[question, reply, thanks]} />],
+        ['Chat, typing', <Preview label="Chat, typing" note="1:12 AM · You are asleep" messages={[question, reply, thanks]} shown={1} typing />],
         ['Picture', <Preview label="A website with a chat button in the corner" image={website} />],
       ]}
     />

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Moon } from 'lucide-react'
 import { AgentPicture, type AgentLook } from './AgentPicture'
 import './Preview.css'
@@ -18,9 +19,11 @@ export interface Message {
 export interface PreviewProps {
   /** Describes the example for screen readers, such as "Example chat with AI Agent". */
   label: string
-  /** The chat to show. */
+  /** Any example to show, such as one card in the middle or a few cards. */
+  children?: ReactNode
+  /** A ready-made chat to show. */
   messages?: Message[]
-  /** A picture to show instead of a chat. */
+  /** A picture to show. */
   image?: string
   /** A short line above the chat, such as "1:12 AM · You are asleep". */
   note?: string
@@ -30,8 +33,9 @@ export interface PreviewProps {
   typing?: boolean
 }
 
-/* An example in a purple panel: a chat or a picture. */
-export function Preview({ label, messages = [], image, note, shown = messages.length, typing = false }: PreviewProps) {
+/** A purple panel for an example: one card, a few cards, a chat or a picture. */
+export function Preview({ label, children, messages = [], image, note, shown = messages.length, typing = false }: PreviewProps) {
+  if (children) return <div className="preview" role="group" aria-label={label}><div className="preview__cards">{children}</div></div>
   if (image) return <div className="preview preview--image"><img className="preview__image" src={image} alt={label} /></div>
 
   return (

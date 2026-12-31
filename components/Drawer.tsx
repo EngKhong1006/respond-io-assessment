@@ -9,7 +9,7 @@ export interface DrawerProps {
   children: ReactNode
 }
 
-/** Slides up from the bottom of a phone screen, over the page. */
+/** Opens over the page. It slides up from the bottom on a phone, and in from the right on a desktop. */
 export function Drawer({ label, onClose, children }: DrawerProps) {
   const drawer = useRef<HTMLDialogElement>(null)
   /* The browser keeps the keyboard inside while it is open, and puts it back on the button after. */

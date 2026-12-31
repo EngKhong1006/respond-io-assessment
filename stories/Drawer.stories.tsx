@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Button, Card, Drawer } from '../components'
-import { Placeholder } from './helpers'
+import { Placeholder, Screen } from './helpers'
 
 /* The grey blocks show where your content goes. */
 const meta = {
@@ -9,8 +9,6 @@ const meta = {
   component: Drawer,
   args: { label: 'Example drawer', onClose: () => {}, children: null },
   argTypes: { children: { control: false } },
-  /* Each story gets its own frame, so an open drawer does not cover the page. */
-  parameters: { docs: { story: { inline: false, height: '640px' } } },
   render: function Render(args) {
     const [open, setOpen] = useState(true)
     const close = () => setOpen(false)
@@ -21,13 +19,10 @@ const meta = {
           <Drawer {...args} onClose={close}>
             <Card
               inDrawer
-              focusTitle
               title="Title"
-              actions={<Placeholder>Buttons</Placeholder>}
-              side={<Placeholder tall>Preview</Placeholder>}
-            >
-              <Placeholder>Choices</Placeholder>
-            </Card>
+              actions={<><Placeholder>Button</Placeholder><Placeholder>Button</Placeholder></>}
+              side={<Placeholder tall>Image</Placeholder>}
+            />
           </Drawer>
         )}
       </>
@@ -36,4 +31,15 @@ const meta = {
 } satisfies Meta<typeof Drawer>
 export default meta
 
-export const Open: StoryObj<typeof meta> = {}
+type Story = StoryObj<typeof meta>
+
+/** Only on the Docs page, to try the settings. It gets its own frame, so the open drawer does not cover the page. */
+export const TryIt: Story = { tags: ['!dev'], parameters: { docs: { story: { inline: false, height: '640px' } } } }
+export const AllVariants: Story = {
+  render: () => (
+    <div className="screens" role="region" aria-label="Desktop and mobile" tabIndex={0}>
+      <Screen name="Desktop, from the right" story="components-drawer--try-it" width={1024} />
+      <Screen name="Mobile, from the bottom" story="components-drawer--try-it" width={375} />
+    </div>
+  ),
+}

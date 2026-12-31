@@ -10,11 +10,12 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const row = (variant: ButtonProps['variant'], words: string) => (state: string) => (
-  <Button variant={variant} loading={state === 'Loading'} disabled={state === 'Disabled'}>{words}</Button>
+const row = (variant: ButtonProps['variant']) => (state: string) => (
+  <Button variant={variant} loading={state === 'Loading'} disabled={state === 'Disabled'}>Button</Button>
 )
 
-export const Default: Story = {}
+/** Only on the Docs page, to try the settings. It is not in the list on the left. */
+export const TryIt: Story = { tags: ['!dev'] }
 export const AllVariants: Story = {
   render: () => (
     <>
@@ -22,12 +23,12 @@ export const AllVariants: Story = {
         label="Types and states"
         states={['Default', 'Hover', 'Focus', 'Loading', 'Disabled']}
         rows={[
-          ['Primary', row('primary', 'Set Up Now')],
-          ['Secondary', row('secondary', 'Choose Again')],
-          ['Quiet', row('quiet', 'Set Up Later')],
+          ['Primary', row('primary')],
+          ['Secondary', row('secondary')],
+          ['Quiet', row('quiet')],
         ]}
       />
-      <VariantTable label="Full width" states={['Full width, for a phone']} rows={[['Primary', () => <div style={{ width: 320 }}><Button fullWidth>Set Up Now</Button></div>]]} />
+      <VariantTable label="Full width" states={['Full width, for a phone']} rows={[['Primary', () => <div style={{ width: 320 }}><Button fullWidth>Button</Button></div>]]} />
     </>
   ),
   parameters: { pseudo: { hover: ['[data-state="Hover"] .button'], focusVisible: ['[data-state="Focus"] .button'] } },

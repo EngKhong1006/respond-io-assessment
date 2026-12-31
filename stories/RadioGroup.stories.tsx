@@ -1,8 +1,8 @@
-import { useId, useState } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { AgentPicture, RadioGroup, type RadioGroupProps } from '../components'
-import { Variants } from './helpers'
+import { VariantTable } from './helpers'
 
 function Example(props: Omit<RadioGroupProps, 'onChange'>) {
   const [value, setValue] = useState(props.value)
@@ -15,7 +15,10 @@ const agents = [
   { value: 'receptionist', label: 'Receptionist', picture: <AgentPicture look="bun" /> },
   { value: 'scratch', label: 'Start from scratch', picture: <Plus /> },
 ]
-const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((day) => ({ value: day, label: day }))
+/* One choice on its own, so each state is easy to see. */
+const one = (label: string, picture?: ReactNode) => (state: string) => (
+  <Example label={`${label}, ${state}`} name="one" value={state === 'Picked' ? label : ''} options={[{ value: label, label, picture }]} disabled={state === 'Disabled'} />
+)
 
 const meta = {
   title: 'Components/Radio group',
@@ -32,25 +35,19 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Default: Story = {}
+/** Only on the Docs page, to try the settings. It is not in the list on the left. */
+export const TryIt: Story = { tags: ['!dev'] }
 export const AllVariants: Story = {
   render: () => (
-    <Variants
-      items={[
-        ['Default, first one picked', <Example label="Default" name="default" value="sales" options={agents} />],
-        ['Hover', <div data-state="Hover"><Example label="Hover" name="hover" value="sales" options={agents} /></div>],
-        ['Focus', <div data-state="Focus"><Example label="Focus" name="focus" value="sales" options={agents} /></div>],
-        ['Disabled', <Example label="Disabled" name="disabled" value="sales" options={agents} disabled />],
-        ['Some turned off', <Example label="Some turned off" name="some" value="Monday" options={days.map((day, index) => ({ ...day, disabled: index > 3 }))} />],
-        ['Words only', <Example label="Words only" name="words" value="always" options={[{ value: 'always', label: 'All day' }, { value: 'away', label: 'When I am away' }]} />],
-        ['3 in a row, on a wide screen', <Example label="3 in a row" name="three" value="Monday" options={days} columns={3} />],
+    <VariantTable
+      label="Types and states"
+      states={['Default', 'Picked', 'Hover', 'Focus', 'Disabled']}
+      rows={[
+        ['Words only', one('All day')],
+        ['With an avatar', one('Sales Person', <AgentPicture look="headset" />)],
+        ['With an icon', one('From scratch', <Plus />)],
       ]}
     />
   ),
-  parameters: {
-    pseudo: {
-      hover: ['[data-state="Hover"] .radio-group__option:nth-of-type(2)'],
-      focusVisible: ['[data-state="Focus"] .radio-group__option:first-of-type .radio-group__input'],
-    },
-  },
+  parameters: { pseudo: { hover: ['[data-state="Hover"] .radio-group__option'], focusVisible: ['[data-state="Focus"] .radio-group__input'] } },
 }
