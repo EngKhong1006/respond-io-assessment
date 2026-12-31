@@ -1,41 +1,32 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AgentPicture, Button, Card, Preview, RadioGroup } from '../components'
+import { Card } from '../components'
+import { Placeholder, Variants } from './helpers'
 
+/* The grey blocks show where your content goes. */
 const meta = {
   title: 'Components/Card',
   component: Card,
   args: {
-    title: "Worry-free replies, even when you're away",
-    actions: <><Button variant="quiet">Set Up Later</Button><Button>Set Up Now</Button></>,
-    side: (
-      <Preview
-        label="Example chat"
-        note="1:12 AM · You are asleep"
-        messages={[
-          { from: 'customer', name: 'Aina', text: 'Hi! Do you have this in size M?', time: '1:12 AM' },
-          { from: 'ai', name: 'Maya', text: 'Hi Aina! Yes, we still have it in M 😊 Would you like black or white?', time: '1:12 AM' },
-        ]}
-      />
-    ),
+    title: 'Title',
+    children: <Placeholder>Choices</Placeholder>,
+    actions: <Placeholder>Buttons</Placeholder>,
+    side: <Placeholder tall>Preview</Placeholder>,
   },
+  argTypes: { children: { control: false }, actions: { control: false }, side: { control: false } },
 } satisfies Meta<typeof Card>
 export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
-export const WithChoices: Story = {
-  args: {
-    children: (
-      <RadioGroup
-        label="AI Agent"
-        name="agent"
-        value="sales"
-        onChange={() => {}}
-        options={[
-          { value: 'sales', label: 'Sales Person', picture: <AgentPicture look="headset" /> },
-          { value: 'support', label: 'Customer Support', picture: <AgentPicture look="glasses" /> },
-        ]}
-      />
-    ),
-  },
+export const AllVariants: Story = {
+  render: (args) => (
+    <Variants
+      wide
+      items={[
+        ['With choices', <Card {...args} />],
+        ['Without choices', <Card {...args} children={undefined} />],
+        ['In a drawer, for a phone', <div style={{ maxWidth: 375 }}><Card {...args} inDrawer /></div>],
+      ]}
+    />
+  ),
 }

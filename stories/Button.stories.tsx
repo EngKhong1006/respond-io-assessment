@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button } from '../components'
+import { Button, type ButtonProps } from '../components'
+import { VariantTable } from './helpers'
 
 const meta = {
   title: 'Components/Button',
@@ -9,11 +10,25 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const Primary: Story = {}
-export const Secondary: Story = { args: { variant: 'secondary', children: 'Choose Again' } }
-export const Quiet: Story = { args: { variant: 'quiet', children: 'Set Up Later' } }
-export const Hover: Story = { parameters: { pseudo: { hover: true } } }
-export const Focus: Story = { parameters: { pseudo: { focusVisible: true } } }
-export const Loading: Story = { args: { loading: true } }
-export const Disabled: Story = { args: { disabled: true } }
-export const FullWidth: Story = { args: { fullWidth: true } }
+const row = (variant: ButtonProps['variant'], words: string) => (state: string) => (
+  <Button variant={variant} loading={state === 'Loading'} disabled={state === 'Disabled'}>{words}</Button>
+)
+
+export const Default: Story = {}
+export const AllVariants: Story = {
+  render: () => (
+    <>
+      <VariantTable
+        label="Types and states"
+        states={['Default', 'Hover', 'Focus', 'Loading', 'Disabled']}
+        rows={[
+          ['Primary', row('primary', 'Set Up Now')],
+          ['Secondary', row('secondary', 'Choose Again')],
+          ['Quiet', row('quiet', 'Set Up Later')],
+        ]}
+      />
+      <VariantTable label="Full width" states={['Full width, for a phone']} rows={[['Primary', () => <div style={{ width: 320 }}><Button fullWidth>Set Up Now</Button></div>]]} />
+    </>
+  ),
+  parameters: { pseudo: { hover: ['[data-state="Hover"] .button'], focusVisible: ['[data-state="Focus"] .button'] } },
+}

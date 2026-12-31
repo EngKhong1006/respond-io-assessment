@@ -1,11 +1,14 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, Card, Drawer, Preview } from '../components'
+import { Button, Card, Drawer } from '../components'
+import { Placeholder } from './helpers'
 
+/* The grey blocks show where your content goes. */
 const meta = {
   title: 'Components/Drawer',
   component: Drawer,
-  args: { label: 'Meet your AI Agent', onClose: () => {}, children: null },
+  args: { label: 'Example drawer', onClose: () => {}, children: null },
+  argTypes: { children: { control: false } },
   /* Each story gets its own frame, so an open drawer does not cover the page. */
   parameters: { docs: { story: { inline: false, height: '640px' } } },
   render: function Render(args) {
@@ -13,26 +16,18 @@ const meta = {
     const close = () => setOpen(false)
     return (
       <>
-        <Button variant="secondary" onClick={() => setOpen(true)}>Meet Your AI Agent</Button>
+        <Button variant="secondary" onClick={() => setOpen(true)}>Open Drawer</Button>
         {open && (
           <Drawer {...args} onClose={close}>
             <Card
               inDrawer
               focusTitle
-              title="Worry-free replies, even when you're away"
-              actions={<><Button variant="quiet" onClick={close}>Set Up Later</Button><Button>Set Up Now</Button></>}
-              side={
-                <Preview
-                  label="Example chat"
-                  note="1:12 AM · You are asleep"
-                  messages={[
-                    { from: 'customer', name: 'Aina', text: 'Hi! Do you have this in size M?', time: '1:12 AM' },
-                    { from: 'ai', name: 'Maya', text: 'Hi Aina! Yes, we still have it in M\u00a0😊 Would you like black or white?', time: '1:12 AM' },
-                    { from: 'customer', name: 'Aina', text: 'Great, thanks for the quick reply!', time: '1:13 AM' },
-                  ]}
-                />
-              }
-            />
+              title="Title"
+              actions={<Placeholder>Buttons</Placeholder>}
+              side={<Placeholder tall>Preview</Placeholder>}
+            >
+              <Placeholder>Choices</Placeholder>
+            </Card>
           </Drawer>
         )}
       </>

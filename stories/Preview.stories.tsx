@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Preview, type Message } from '../components'
+import { Variants } from './helpers'
 import website from '../screens/second-screen/images/preview-facebook.webp'
 
 const question: Message = { from: 'customer', name: 'Aina', text: 'Hi! Do you have this in size M?', time: '1:12 AM' }
@@ -14,9 +15,18 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-export const AIAgentReply: Story = { name: 'AI Agent reply' }
-export const WithReaction: Story = { args: { messages: [question, reply, thanks] } }
-export const CustomerOnly: Story = { args: { messages: [question] } }
-export const Typing: Story = { args: { shown: 1, typing: true } }
-export const WithNote: Story = { args: { note: '1:12 AM · You are asleep' } }
-export const Picture: Story = { args: { label: 'A website with a chat button in the corner', messages: undefined, image: website } }
+export const Default: Story = {}
+export const AllVariants: Story = {
+  render: () => (
+    <Variants
+      items={[
+        ['AI Agent reply', <Preview label="AI Agent reply" messages={[question, { ...reply, reaction: undefined }]} />],
+        ['With a reaction', <Preview label="With a reaction" messages={[question, reply, thanks]} />],
+        ['Customer only', <Preview label="Customer only" messages={[question]} />],
+        ['Typing', <Preview label="Typing" messages={[question, reply]} shown={1} typing />],
+        ['With a note', <Preview label="With a note" note="1:12 AM · You are asleep" messages={[question, reply]} />],
+        ['Picture', <Preview label="A website with a chat button in the corner" image={website} />],
+      ]}
+    />
+  ),
+}
