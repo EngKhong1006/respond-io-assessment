@@ -1,7 +1,7 @@
 # Respond.io Product Designer Assessment
 
-- **Prototype:** _link to be added_
-- **Storybook:** _link to be added_
+- **Prototype:** [New Inbox](https://engkhong1006.github.io/respond-io-assessment/) · [Explore Widgets](https://engkhong1006.github.io/respond-io-assessment/#widgets)
+- **Storybook:** [All 5 components](https://engkhong1006.github.io/respond-io-assessment/storybook/)
 
 ## What's in this repo
 
@@ -360,7 +360,7 @@ On a phone, their title also showed twice. I kept one, so everything fits on one
 **What I gave up:** the short text under each widget. The preview now does that job.
 
 **My assumptions**
-- respond.io would open this page right after the user connects a channel. In the prototype, add `#widgets` to the address to see it.
+- respond.io would open this page right after the user connects a channel. You can open it from the [second link at the top](https://engkhong1006.github.io/respond-io-assessment/#widgets).
 - The first 4 widgets work in this prototype. The other 8 are turned off. In my account, respond.io also greyed out channels I had not connected.
 - "Create Widget" goes to the Inbox here. In the real product, the user would still have to add the widget to their website.
 
