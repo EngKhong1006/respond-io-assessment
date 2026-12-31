@@ -30,7 +30,7 @@
 .button--quiet {
   padding-inline: 0;
   background: transparent;
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
 }
 .button--quiet:hover { text-decoration: underline; }
 
@@ -38,6 +38,9 @@
   outline: var(--border-width-strong) solid var(--color-primary-dark);
   outline-offset: var(--border-width-strong);
 }
+/* Each type shows keyboard focus in its own style. */
+.button--secondary:focus-visible { outline-color: var(--color-text-muted); }
+.button--quiet:focus-visible { outline: none; color: var(--color-primary-dark); text-decoration: underline; }
 
 .button--full { width: 100%; }
 
@@ -65,7 +68,7 @@
 
 .button--quiet[data-loading] {
   background: transparent;
-  color: var(--color-primary-dark);
+  color: var(--color-primary);
   cursor: progress;
 }
 

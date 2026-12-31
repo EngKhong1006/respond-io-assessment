@@ -21,7 +21,7 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 | Space around a card | `--space-8` |
 | Normal text, quiet text | `--color-text`, `--color-text-muted` |
 | Main button and selected | `--color-primary` |
-| Links, hover and focus | `--color-primary-dark` |
+| Hover and focus | `--color-primary-dark`. The Secondary button uses `--color-text-muted` for its focus outline. |
 | Light purple background | `--color-surface-brand`, `--color-surface-banner` |
 | Corners | `--radius-small` for buttons, `--radius-medium` for messages, `--radius-large` for cards, `--radius-full` for choices |
 | Text sizes | `--text-small`, `--text-body`, `--text-heading` |

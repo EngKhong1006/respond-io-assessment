@@ -33,9 +33,10 @@ export default meta
 
 type Story = StoryObj<typeof meta>
 
-/** Only on the Docs page, to try the settings. It gets its own frame, so the open drawer does not cover the page. */
+/** The example under "Try it". It gets its own frame, so the open drawer does not cover the page. */
 export const TryIt: Story = { tags: ['!dev'], parameters: { docs: { story: { inline: false, height: '640px' } } } }
 export const AllVariants: Story = {
+  tags: ['!dev'],
   render: () => (
     <div className="screens" role="region" aria-label="Desktop and mobile" tabIndex={0}>
       <Screen name="Desktop, from the right" story="components-drawer--try-it" width={1024} />

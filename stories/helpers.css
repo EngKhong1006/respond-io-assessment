@@ -26,10 +26,9 @@
   font-weight: var(--weight-medium);
 }
 
-/* Every button in the table has the same width, so they are easy to compare. */
-.variant-table .button:not(.button--full) { width: 120px; }
-/* The table shows one choice at a time, so it is only as wide as its words. */
-.variant-table .radio-group { grid-template-columns: max-content; }
+/* Everything of one kind has the same width in the table, so it is easy to compare. */
+.variant-table .button { width: 120px; }
+.variant-table .radio-group { grid-template-columns: 144px; }
 
 .placeholder {
   display: grid;

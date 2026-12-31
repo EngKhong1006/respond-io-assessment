@@ -17,9 +17,10 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-/** Only on the Docs page, to try the settings. It is not in the list on the left. */
+/** The example under "Try it". */
 export const TryIt: Story = { tags: ['!dev'] }
 export const AllVariants: Story = {
+  tags: ['!dev'],
   render: (args) => (
     <Variants
       wide

@@ -10,7 +10,7 @@ export function Variants({ items, wide }: { items: [name: string, example: React
   )
 }
 
-/** Types down the side, states across the top. */
+/** Types down the side, states across the top. The examples are only to look at, so they cannot be clicked. */
 export function VariantTable({ label, states, rows }: { label: string; states: string[]; rows: [name: string, example: (state: string) => ReactNode][] }) {
   return (
     <div className="variant-table" role="region" aria-label={label} tabIndex={0}>
@@ -20,7 +20,7 @@ export function VariantTable({ label, states, rows }: { label: string; states: s
           {rows.map(([name, example]) => (
             <tr key={name}>
               <th scope="row">{name}</th>
-              {states.map((state) => <td key={state} data-state={state}>{example(state)}</td>)}
+              {states.map((state) => <td key={state} data-state={state} inert>{example(state)}</td>)}
             </tr>
           ))}
         </tbody>
