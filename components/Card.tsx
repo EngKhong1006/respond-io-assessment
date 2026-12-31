@@ -4,7 +4,7 @@ import './Card.css'
 export interface CardProps {
   /** What the user gets, in a few words. */
   title: string
-  /** What the user can choose or do, between the title and the buttons. */
+  /** Any content, such as a Radio group. It sits between the title and the buttons. */
   children?: ReactNode
   /** One or two buttons. The main one comes last, so it sits on the right. */
   actions: ReactNode
@@ -26,7 +26,7 @@ export function Card({ title, children, actions, side, inDrawer, focusTitle }: C
       <div className="card__box">
         <div className="card__words">
           <h1 className="card__title" ref={heading} tabIndex={-1}>{title}</h1>
-          {children && <div className="card__choices">{children}</div>}
+          {children && <div className="card__content">{children}</div>}
           <div className="card__actions">{actions}</div>
         </div>
         <div className="card__side">{side}</div>

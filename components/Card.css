@@ -17,7 +17,7 @@
 }
 .card__words { align-self: center; padding: var(--space-8); }
 .card__title { font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--line-tight); outline: none; text-wrap: balance; }
-.card__choices { margin-top: var(--space-6); }
+.card__content { margin-top: var(--space-6); }
 /* The buttons stay together on the right, with the main one last. */
 .card__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4); margin-top: var(--space-6); }
 
@@ -27,7 +27,7 @@
 @container (min-width: 640px) {
   .card__box { grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: calc(var(--size-card) / 2); }
 }
-/* A narrow card uses less space at the sides, so the choices stay on one line. */
+/* A narrow card uses less space at the sides, so the content has more room. */
 @container (min-width: 640px) and (max-width: 780px) {
   .card__box { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); }
   .card__words { padding-inline: var(--space-4); }
@@ -43,7 +43,7 @@
 .card--in-drawer { min-height: 0; padding: 0; }
 .card--in-drawer .card__box { max-width: none; border: none; border-radius: 0; box-shadow: none; }
 .card--in-drawer .card__words { padding: var(--space-4) var(--space-3); }
-.card--in-drawer .card__choices, .card--in-drawer .card__actions { margin-top: var(--space-4); }
+.card--in-drawer .card__content, .card--in-drawer .card__actions { margin-top: var(--space-4); }
 /* The example is a short picture that fades out at the bottom. */
 .card--in-drawer .card__side { order: -1; margin-bottom: 0; }
 .card--in-drawer .preview { justify-content: flex-start; aspect-ratio: 4 / 3; padding: 0; overflow: hidden; }

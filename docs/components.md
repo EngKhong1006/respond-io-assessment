@@ -154,13 +154,13 @@ Give it only one of these: `children`, `image` or `messages`.
 | Prop | What it does |
 |---|---|
 | `title` | What the user gets, in a few words. |
-| `children` | What they can choose, such as a Radio group. |
+| `children` | Any content, such as a Radio group. It sits between the title and the buttons. |
 | `actions` | One or two buttons. The main one comes last, so it sits on the right. |
 | `side` | An example of what the user gets. Use a Preview. |
 | `inDrawer` | Use it when the card is inside a Drawer. The example goes on top and gets shorter, and the buttons fill the width. |
 | `focusTitle` | Moves the keyboard to the title. Use it when the card opens from another page. |
 
-**States:** with choices, without choices, in a drawer
+**States:** with content, without content, in a drawer
 
 There is no line of text under the title. If the title needs explaining, write a clearer title.
 

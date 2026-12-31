@@ -8,7 +8,7 @@ const meta = {
   component: Card,
   args: {
     title: 'Title',
-    children: <Placeholder>Choices</Placeholder>,
+    children: <Placeholder>Content</Placeholder>,
     actions: <Placeholder>Buttons</Placeholder>,
     side: <Placeholder tall>Preview</Placeholder>,
   },
@@ -25,8 +25,8 @@ export const AllVariants: Story = {
     <Variants
       wide
       items={[
-        ['With choices', <Card {...args} />],
-        ['Without choices', <Card {...args} children={undefined} />],
+        ['With content', <Card {...args} />],
+        ['Without content', <Card {...args} children={undefined} />],
         ['In a drawer, for a phone', <div style={{ maxWidth: 375 }}><Card {...args} inDrawer /></div>],
       ]}
     />
