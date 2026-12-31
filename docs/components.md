@@ -6,8 +6,8 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 
 1. **Use only the 5 components below.** Import them from `components`. Do not make new ones inside a screen. If something is missing, ask for it.
 2. **Never type a colour or a size.** Use a purpose token from `tokens/tokens.css`, such as `var(--space-4)` or `var(--color-text)`. Do not use base tokens such as `--purple-600` in a screen.
-3. **No styles in a screen.** No new CSS file, no `style`, no `className`. The Card already does the layout.
-4. **One main button per screen.** It comes last in the code, so it sits on the right.
+3. **No styles in a screen.** No new CSS file, no `style`, no `className`. The Card or the page frame already does the layout.
+4. **One main button per screen.** Inside a Card it comes last in the code, so it sits on the right.
 5. **Make it work without a mouse.** Every choice needs a label. When the page changes, move the keyboard to its title.
 6. **Keep words short.** Say what the user does or gets. Use the same word for the same thing everywhere.
 7. **Check your work.** Run `npm run check`. It fails if you used a fixed colour or size.
@@ -26,7 +26,47 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 | Corners | `--radius-small` for buttons, `--radius-medium` for messages, `--radius-large` for cards, `--radius-full` for choices |
 | Text sizes | `--text-small`, `--text-body`, `--text-heading` |
 
-**Purple is the only colour.** The blue page around the card is respond.io's own. It is in `screens/respond-io-page`, with its real colours. Do not change it or copy from it.
+**Purple is the only colour.** The blue parts of the page are respond.io's own. They are in `screens/respond-io-page`, with their real colours. Use them as a frame, but do not change them or copy from them.
+
+### How to add a new screen
+
+1. Make a folder for it in `screens`. Its icons and pictures go in there too.
+2. Pick a page frame from `screens/respond-io-page`, and put the components in it. The frame does the layout for desktop, tablet and phone.
+3. Give it an address, such as `#hours`. The example below shows how.
+4. While it saves, show `loading` on the main button and turn off the choices. The way out still works, and it stops the saving.
+
+| Page frame | Use it for | What you put in |
+|---|---|---|
+| `InboxShell` | The Inbox | `children`: a Card |
+| `WidgetsShell` | The Explore Widgets page | `children`: the choices. `preview`: a Preview. `action`: the main button. `onBack`: what the back arrow does. |
+
+`WidgetsShell` already has a back arrow, the title "Explore Widgets" and a line under it. You cannot change these words, because the page is respond.io's own. It also moves the keyboard to its title when it opens.
+
+```tsx
+export function HoursScreen({ onDone }: { onDone: () => void }) {
+  return (
+    <WidgetsShell
+      onBack={onDone}
+      preview={<Preview label="A shop page that shows Open now" image={shopPicture} />}
+      action={<Button loading={saving} onClick={save}>Save</Button>}
+    >
+      <RadioGroup label="Opening hours" name="hours" options={hours} value={picked} onChange={setPicked} disabled={saving} />
+    </WidgetsShell>
+  )
+}
+```
+
+**The address.** Add it in `screens/main.tsx`. Any other address opens the Inbox. Copy how `#widgets` does it:
+
+```tsx
+const isHours = () => window.location.hash === '#hours'
+const openInbox = () => { window.location.hash = '' }
+
+// Inside Prototype:
+return onHours ? <HoursScreen onDone={openInbox} /> : <App />
+```
+
+After going back, move the keyboard to the Inbox title. Do it in a `useEffect`, so the Inbox is already on the page.
 
 ---
 
@@ -43,7 +83,7 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 | `variant` | `primary` (default) for the main action. `secondary` for another choice. `quiet` for the choice fewer people need, such as "Back". |
 | `loading` | Shows a spinner and stops a second click. |
 | `fullWidth` | Fills the space it sits in. |
-| `disabled`, `onClick` | Same as a normal button. |
+| `disabled`, `onClick`, `type` | Same as a normal button. |
 
 **States:** default, hover, focus, loading, disabled
 
@@ -53,7 +93,7 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 
 ### Card
 
-**Use it for** one thing the user can do next, with an example of it in the purple panel.
+**Use it for** one thing the user can do next, with an example of it next to it.
 **Do not use it for** lists, or two cards on one screen.
 
 | Prop | What it does |
@@ -61,19 +101,21 @@ For designers, engineers and AI tools. Read the rules, then copy the examples. Y
 | `title` | What the user gets, in a few words. |
 | `children` | What they can choose, such as a Radio group. |
 | `actions` | One or two buttons. The main one comes last, so it sits on the right. |
-| `side` | What shows in the purple panel, such as a Message preview. |
+| `side` | An example of what the user gets. Use a Preview. |
 | `inDrawer` | Use it when the card is inside a Drawer. The example goes on top and gets shorter, and the buttons fill the width. |
 | `focusTitle` | Moves the keyboard to the title. Use it when the card opens from another page. |
 
 **States:** with choices, without choices, in a drawer
 
-On a phone, put it in a Drawer. Without one, the words and buttons come first, and the purple panel goes below them.
+There is no line of text under the title. If the title needs explaining, write a clearer title.
+
+**On a phone,** put it in a Drawer. The example is then on top, so the user sees it change.
 
 ```tsx
 <Card
   title="Worry-free replies, even when you're away"
   actions={<Button>Set Up Now</Button>}
-  side={<MessagePreview label="Example chat" messages={messages} />}
+  side={<Preview label="Example chat" messages={messages} />}
 />
 ```
 
@@ -100,19 +142,22 @@ On a phone, put it in a Drawer. Without one, the words and buttons come first, a
 
 ### Radio group
 
-**Use it for** picking one of 2 to 4 short choices. They sit 2 by 2.
-**Do not use it for** more than 4 choices, long sentences, or picking more than one.
+**Use it for** picking one of 2 to 12 short choices. They sit side by side, 2 or 3 in a row.
+**Do not use it for** more than 12 choices, long sentences, or picking more than one.
 
 | Prop | What it does |
 |---|---|
 | `label` | Says what the choices are for. Only screen readers hear it, so make it clear in the title too. |
 | `name` | A name no other group on the page uses. |
-| `options` | The choices: `value`, `label` and an optional `picture`. |
+| `options` | The choices: `value`, `label`, and an optional `picture` and `disabled`. Use `disabled` to show a choice the user cannot pick yet. It cannot say why, so ask for a change if the user needs a reason. |
 | `value` | The one that is picked. Always start with one picked. |
 | `onChange` | Gives you the new value. |
+| `columns` | `2` (default) or `3`. Use `3` when there is a lot of space, such as a full page. Smaller screens always show 2. |
 | `disabled` | Turns all of them off. |
 
-**States:** default, hover, focus, selected, disabled
+**Icons:** `picture` can be a face, a logo or an icon from `lucide-react`, such as `<Mail />`. The size and colour are set for you. Pick the icon that shows the thing itself, such as an envelope for email, and do not use the same one twice.
+
+**States:** default, hover, focus, selected, one choice turned off, all turned off, 3 in a row
 
 ```tsx
 <RadioGroup
@@ -124,23 +169,27 @@ On a phone, put it in a Drawer. Without one, the words and buttons come first, a
 />
 ```
 
-### Message preview
+### Preview
 
-**Use it for** showing an example chat between a customer and AI Agent.
+**Use it for** showing an example in the purple panel: a chat or a picture.
 **Do not use it for** real chats. Nothing in it can be clicked.
 
 | Prop | What it does |
 |---|---|
-| `label` | Describes the chat for screen readers. |
-| `messages` | Each has `from` (`customer` or `ai`), `name`, `text`, `time`, and optional `look` and `reaction`. |
+| `label` | Describes the example for screen readers. |
+| `image` | A picture to show. It fills the width. On a phone, a tall picture keeps its bottom part, so put the important part there. Any shape works. Make it at least 800 pixels wide, so it stays sharp. |
+| `messages` | A chat to show. Each message has `from` (`customer` or `ai`), `name`, `text`, `time`, and optional `look` and `reaction`. |
 | `note` | A short line above the chat, such as "1:12 AM · You are asleep". |
 | `shown` | How many messages to show. |
 | `typing` | Shows "Typing…" for the next message. |
 
-**States:** customer message, AI Agent message, typing, with a reaction
+Give it `image` or `messages`, not both.
+
+**States:** picture, customer message, AI Agent message, typing, with a reaction
 
 ```tsx
-<MessagePreview label="Example chat with Maya" messages={messages} />
+<Preview label="A shop page that shows Open now" image={shopPicture} />
+<Preview label="Example chat with Maya" messages={messages} />
 ```
 
-**Agent picture** is the face used inside Radio group and Message preview: `<AgentPicture look="headset" />`. The looks are `headset`, `glasses` and `bun`. Each one is an image file in `components/images`. To change a face, replace the file.
+**Agent picture** is the face used inside Radio group and Preview: `<AgentPicture look="headset" />`. The looks are `headset`, `glasses` and `bun`. Each one is an image file in `components/images`. To change a face, replace the file.

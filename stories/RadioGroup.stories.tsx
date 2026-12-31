@@ -30,6 +30,20 @@ export const Default: Story = {}
 export const Hover: Story = { args: { name: 'hover' }, parameters: { pseudo: { hover: true } } }
 export const Focus: Story = { args: { name: 'focus' }, parameters: { pseudo: { focusVisible: true } } }
 export const Disabled: Story = { args: { name: 'disabled', disabled: true } }
+export const SomeTurnedOff: Story = {
+  args: {
+    name: 'days', label: 'Day', value: 'mon',
+    options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'Public holidays'].map((day, index) => ({ value: day.slice(0, 3).toLowerCase(), label: day, disabled: index > 4 })),
+  },
+}
+export const ThreeInARow: Story = {
+  name: '3 in a row',
+  args: {
+    name: 'three', label: 'Day', value: 'mon', columns: 3,
+    options: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map((day) => ({ value: day.slice(0, 3).toLowerCase(), label: day })),
+  },
+  parameters: { layout: 'padded' },
+}
 export const WordsOnly: Story = {
   args: { name: 'words', label: 'When to reply', value: 'always', options: [{ value: 'always', label: 'All day' }, { value: 'away', label: 'When I am away' }] },
 }

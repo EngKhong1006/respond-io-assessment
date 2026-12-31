@@ -1,13 +1,12 @@
 import type { ReactNode } from 'react'
-import { Bell, BookOpen, ChevronDown, ChevronUp, CircleAlert, Network, Phone, Plus, Search, Settings, UserRoundMinus, UserRoundPlus } from 'lucide-react'
-import { Collapse, ContactCard, Help, InboxFilled, Mine, Panels, People, Reports, SmileSparkle, Speaker, Ticks } from './icons'
-import './InboxShell.css'
+import { ChevronDown, ChevronUp, Phone, Plus, Search, UserRoundMinus, UserRoundPlus } from 'lucide-react'
+import { Collapse, InboxFilled, Mine, People, SmileSparkle, Ticks } from './icons'
+import { PhoneMenu, Rail } from './PageFrame'
 
 /*
   A copy of the respond.io page around the Inbox, so the new part is seen in place.
   It is only a backdrop: nothing here is clickable and it is not part of the component set.
 */
-const rail = [Panels, InboxFilled, ContactCard, SmileSparkle, Speaker, Network, Reports, Settings]
 const menu = [
   { icon: InboxFilled, label: 'All' },
   { icon: Mine, label: 'Mine' },
@@ -17,7 +16,6 @@ const menu = [
   { icon: SmileSparkle, label: 'Create AI Agent' },
 ]
 const lifecycle = [['🆕', 'New Lead'], ['🔥', 'Hot Lead'], ['💵', 'Payment'], ['🤩', 'Customer']]
-const phoneMenu = [BookOpen, Panels, InboxFilled, ContactCard, Reports, Bell, Settings]
 const tabs = (
   <>
     <div className="shell__tabs" aria-hidden="true">
@@ -32,25 +30,7 @@ const tabs = (
 export function InboxShell({ children }: { children: ReactNode }) {
   return (
     <div className="shell">
-      <div className="shell__rail" aria-hidden="true">
-        <span className="shell__workspace">M</span>
-        <span className="shell__rail-item shell__rail-item--guide"><BookOpen /></span>
-        {rail.map((Icon, index) => (
-          <span key={index} className={`shell__rail-item${Icon === InboxFilled ? ' shell__rail-item--active' : ''}`}><Icon /></span>
-        ))}
-        <span className="shell__rail-item shell__rail-item--first-below"><Search /></span>
-        <span className="shell__rail-item"><Help /></span>
-        <span className="shell__rail-item"><Bell /></span>
-        <span className="shell__me">M</span>
-        <span className="shell__rail-item shell__rail-item--logo"><Ticks /></span>
-      </div>
-
-      <div className="shell__banner" aria-hidden="true">
-        <CircleAlert />
-        <p className="shell__banner-text">Your Growth Plan trial ends in 7 days on Jan 05, 2027. Upgrade now to avoid service disruption!</p>
-        <span className="shell__banner-button">Onboarding checklist</span>
-        <span className="shell__banner-button shell__banner-button--main">Upgrade now</span>
-      </div>
+      <Rail page="inbox" />
 
       <div className="shell__menu" aria-hidden="true">
         <p className="shell__heading">Inbox <Search /> <Collapse /></p>
@@ -81,9 +61,7 @@ export function InboxShell({ children }: { children: ReactNode }) {
         </div>
         {children}
       </main>
-      <div className="shell__tabbar" aria-hidden="true">
-        {phoneMenu.map((Icon, index) => <span key={index}><Icon /></span>)}
-      </div>
+      <PhoneMenu page="inbox" />
     </div>
   )
 }

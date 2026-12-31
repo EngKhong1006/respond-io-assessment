@@ -11,7 +11,7 @@
 | [`components`](components) | The 5 reusable parts, built with the tokens |
 | [`stories`](stories) | Every state of each component, shown in Storybook |
 | [`screens`](screens) | The prototype, built with the components |
-| [`docs`](docs) | The [component guide](docs/components.md) and all pictures |
+| [`docs`](docs) | The [component guide](docs/components.md), the [AI prompt](docs/prompt.md) and all pictures |
 
 The other files are only setup.
 
@@ -326,3 +326,73 @@ It is one card in the code. Change a word once, and it changes on desktop and on
 - Test it with new small-business owners, and check if they understand the 3 templates.
 - Use the Hotjar funnel from Task 1 to see how many people choose one and finish setup.
 - Show what happens when a customer asks about something else, and AI Agent passes the chat to a person.
+
+---
+
+# Task 3 · Make it reusable
+
+## 1. The second screen: Explore Widgets
+
+**When it shows:** right after a new user connects a channel, before the Inbox.
+
+**Why this screen:** after I connected a channel, I waited in an empty Inbox. New customers had no easy way to find me. A widget is a chat button on your website, or a QR code. It gives customers a way to send the first message.
+
+**Before: respond.io's page today**
+
+![The Explore Widgets page on desktop and on a phone, with large cards](docs/evidence/6-explore-widgets.jpg)
+
+- **Easy to miss.** It is in Settings, and it is not on the onboarding checklist.
+- **A lot of scrolling.** There are 12 large cards. On a phone, they are about 4 screens long.
+- **Hard to imagine the result.** The preview is almost blank. On a phone, there is no preview.
+
+**After: the same page, with my components**
+
+![The new Explore Widgets page on desktop and on a phone](docs/final/second-screen.jpg)
+
+I kept their page and changed only 3 things:
+
+- **Choices:** all 12 show at once, in the same order.
+- **Preview:** it shows what the customer will see. One widget is already picked, so it is never empty. On a phone it is on top.
+- **Button:** it is in the same place on desktop. On a phone it stays at the bottom, near your thumb.
+
+On a phone, their title also showed twice. I kept one, so everything fits on one screen.
+
+**What I gave up:** the short text under each widget. The preview now does that job.
+
+**My assumptions**
+- respond.io would open this page right after the user connects a channel. In the prototype, add `#widgets` to the address to see it.
+- The first 4 widgets work in this prototype. The other 8 are turned off. In my account, respond.io also greyed out channels I had not connected.
+- "Create Widget" goes to the Inbox here. In the real product, the user would still have to add the widget to their website.
+
+## 2. How it was built
+
+A new AI chat built it from [the component guide](docs/components.md) and [one prompt](docs/prompt.md). It had not seen my other chats.
+
+| Part | First screen | Second screen |
+|---|---|---|
+| Button | ✓ | ✓ |
+| Radio group | ✓ | ✓, 3 in a row |
+| Preview | ✓, a chat | ✓, a picture |
+| Card and Drawer | ✓ | Not needed, the page is the frame |
+
+- **The first version:** it was only a card on a blank page. After that, I changed the guide and the prompt to fit it into the respond.io platform.
+- **The final version:** the AI got it right, so I changed nothing on the screen.
+- **The guide:** the AI found 7 gaps. I filled 6. They are all listed under the prompt.
+
+## 3. How another team can use this
+
+**Start**
+1. Look at the components in Storybook.
+2. Read [the component guide](docs/components.md), or give it to your AI tool.
+3. Build the screen, then run `npm run check`. It fails if a fixed colour or size is used.
+
+**Get updates**
+- Import the components, do not copy them. Then a fix reaches every screen. For example, the purple panel is in Preview. Change it once, and both screens change.
+- Each update gets a version number and a short note on what changed. If a screen needs work after an update, the note says so first.
+
+**Ask for a change**
+1. Open a GitHub issue with a picture, what you need, and where you will use it.
+2. If 2 or more screens need it, it goes into the component. If only one does, we first look for a way with what we have.
+3. Every change updates the component, its Storybook page and the guide together.
+
+This is how I would run it. Today the components are only in this repo, so sharing them as a package is the next step.

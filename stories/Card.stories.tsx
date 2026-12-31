@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { AgentPicture, Button, Card, RadioGroup, MessagePreview } from '../components'
+import { AgentPicture, Button, Card, Preview, RadioGroup } from '../components'
 
 const meta = {
   title: 'Components/Card',
@@ -8,7 +8,7 @@ const meta = {
     title: "Worry-free replies, even when you're away",
     actions: <><Button variant="quiet">Set Up Later</Button><Button>Set Up Now</Button></>,
     side: (
-      <MessagePreview
+      <Preview
         label="Example chat"
         note="1:12 AM · You are asleep"
         messages={[

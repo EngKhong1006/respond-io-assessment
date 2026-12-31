@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Button, Card, Drawer, MessagePreview } from '../components'
+import { Button, Card, Drawer, Preview } from '../components'
 
 const meta = {
   title: 'Components/Drawer',
@@ -22,7 +22,7 @@ const meta = {
               title="Worry-free replies, even when you're away"
               actions={<><Button variant="quiet" onClick={close}>Set Up Later</Button><Button>Set Up Now</Button></>}
               side={
-                <MessagePreview
+                <Preview
                   label="Example chat"
                   note="1:12 AM · You are asleep"
                   messages={[

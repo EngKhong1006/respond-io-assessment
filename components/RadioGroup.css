@@ -1,8 +1,11 @@
 /* The pills fill the row, so their right edge lines up with the button below. */
 .radio-group {
   display: grid;
-  grid-template-columns: repeat(2, auto);
+  grid-template-columns: repeat(2, minmax(max-content, 1fr));
   gap: var(--space-2);
+}
+@media (min-width: 1024px) {
+  .radio-group--three { grid-template-columns: repeat(3, minmax(max-content, 1fr)); }
 }
 .radio-group__option {
   position: relative;
@@ -53,7 +56,8 @@
   color: var(--color-primary-dark);
   overflow: hidden;
 }
-.radio-group__picture > .lucide { width: var(--size-icon); height: var(--size-icon); }
+.radio-group__option:has(:disabled) .radio-group__picture { background: var(--color-surface-muted); color: var(--color-text-muted); }
+.radio-group__picture > svg { width: var(--size-icon); height: var(--size-icon); }
 
 @media (max-width: 767px) {
   .radio-group__option { padding-right: var(--space-2); }

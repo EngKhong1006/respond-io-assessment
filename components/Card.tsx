@@ -8,7 +8,7 @@ export interface CardProps {
   children?: ReactNode
   /** One or two buttons. The main one comes last, so it sits on the right. */
   actions: ReactNode
-  /** Shows in the purple panel, such as an example chat. On a phone it goes below the buttons. */
+  /** An example of what the user gets. Use a Preview. */
   side: ReactNode
   /** Takes the frame off and puts the example on top. Use it when the card is inside a Drawer. */
   inDrawer?: boolean

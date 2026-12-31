@@ -1,0 +1,59 @@
+/* Respond.io's Explore Widgets page, with its real sizes and colours. It is not part of our tokens or components. */
+.shell--widgets { grid-template-columns: 48px 215px minmax(0, 1fr); }
+.shell--widgets .shell__menu { padding: 0 12px 0 10px; }
+.shell--widgets .shell__group { margin-top: 8px; }
+
+.widgets {
+  display: grid;
+  grid-template: 'top action' 71px 'choices preview' 1fr / minmax(0, 1fr) 400px;
+  min-width: 0;
+  overflow-y: auto;
+}
+/* The title and the button stay in view when the page scrolls. */
+.widgets__top, .widgets__action { position: sticky; top: 0; z-index: 1; background: #ffffff; }
+.widgets__top {
+  display: grid;
+  grid-area: top;
+  grid-template: 24px 20px / 32px 32px minmax(0, 1fr);
+  align-content: center;
+  align-items: center;
+  z-index: 2;
+  row-gap: 4px;
+  padding-left: 22px;
+  border-bottom: 1px solid #dfe1e3;
+}
+.widgets__title { font-size: 16px; font-weight: 600; line-height: 20px; outline: none; }
+.widgets__intro { grid-column: 2 / -1; color: #626f7f; white-space: nowrap; }
+.widgets__back { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 4px; padding: 0; background: none; color: inherit; cursor: pointer; }
+.widgets__back:focus-visible { outline: 2px solid #176ef9; }
+.widgets__back > :last-child { display: none; }
+.widgets__action { display: flex; grid-area: action; align-items: center; justify-content: flex-end; padding-right: 24px; border-bottom: 1px solid #dfe1e3; }
+
+.widgets__choices { grid-area: choices; padding: 40px 24px 24px 36px; }
+.widgets__preview { grid-area: preview; margin-block: 8px; padding: 32px 24px 24px 12px; border-left: 1px solid #dfe1e3; }
+.widgets__label { margin-bottom: 16px; font-size: 14px; font-weight: 500; }
+/* The same height for every preview, so the page does not jump. */
+.widgets__example { display: grid; min-height: 448px; }
+.widgets__note { margin-top: 16px; color: #626f7f; font-size: 12px; line-height: 1.5; text-align: center; }
+
+@media (max-width: 1279px) {
+  .shell--widgets { grid-template-columns: 48px minmax(0, 1fr); }
+}
+@media (max-width: 1023px) {
+  .widgets { grid-template-columns: minmax(0, 1fr) 320px; }
+  .widgets__choices { padding-left: 24px; }
+  .widgets__example { min-height: 352px; }
+}
+/* A phone shows the preview on top, and the button at the bottom. */
+@media (max-width: 767px) {
+  .shell--widgets { grid-template: minmax(0, 1fr) 54px / minmax(0, 1fr); }
+  .widgets { grid-template: 'top' 65px 'preview' auto 'choices' 1fr 'action' auto / minmax(0, 1fr); }
+  .widgets__top { display: flex; gap: 8px; padding: 0 12px; }
+  .widgets__title { font-size: 14px; font-weight: 500; }
+  .widgets__icon, .widgets__intro, .widgets__label, .widgets__note, .widgets__back > :first-child { display: none; }
+  .widgets__back > :last-child { display: block; }
+  .widgets__preview { margin: 0; padding: 12px 12px 0; border: 0; }
+  .widgets__example { display: block; min-height: 0; }
+  .widgets__choices { padding: 16px 12px; }
+  .widgets__action { top: auto; bottom: 0; display: grid; justify-content: stretch; padding: 12px; border-top: 1px solid #dfe1e3; border-bottom: 0; }
+}

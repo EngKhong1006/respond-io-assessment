@@ -1,5 +1,5 @@
 import { Plus } from 'lucide-react'
-import { AgentPicture, Button, Card, RadioGroup, MessagePreview } from '../../components'
+import { AgentPicture, Button, Card, Preview, RadioGroup } from '../../components'
 import { agents, type Agent, type AgentId } from './agents'
 import { useChatPlayback } from './useChatPlayback'
 
@@ -44,5 +44,5 @@ export function ImprovedInbox({ picked, onPick, onLater, focusTitle, inDrawer }:
 /* Plays the chat once. A new key plays it again for the next AI Agent. */
 function ExampleChat({ agent }: { agent: Agent }) {
   const playback = useChatPlayback()
-  return <MessagePreview label={`Example chat with ${agent.title}`} note="1:12 AM · You are asleep" messages={agent.chat} {...playback} />
+  return <Preview label={`Example chat with ${agent.title}`} note="1:12 AM · You are asleep" messages={agent.chat} {...playback} />
 }
