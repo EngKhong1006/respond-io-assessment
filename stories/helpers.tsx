@@ -41,7 +41,7 @@ export function SkeletonCard() {
 
 /** Another story on a small screen, so a desktop and a phone fit on one page. */
 export function Screen({ name, story, width }: { name: string; story: string; width: number }) {
-  const [height, scale] = [680, 0.6]
+  const [height, scale] = [680, 0.5]
   return (
     <div>
       <p className="variants__name">{name}</p>
