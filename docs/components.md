@@ -176,7 +176,7 @@ There is no line of text under the title. If the title needs explaining, write a
 
 ### Drawer
 
-**Use it for** showing a Card over the page after the user taps a button. It slides up from the bottom on a phone, and in from the right on a desktop.
+**Use it for** showing a Card over the page after the user taps a button. It slides up from the bottom on a phone, and in from the right on a desktop. On a desktop, the buttons stay at the bottom.
 **Do not use it for** anything that opens by itself, or a Card that fits on the page.
 
 | Prop | What it does |

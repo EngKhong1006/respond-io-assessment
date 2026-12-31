@@ -22,6 +22,7 @@
     border-radius: var(--radius-large) 0 0 var(--radius-large);
     animation-name: drawer-left;
   }
+  .drawer__content { display: grid; min-height: 100%; }
 }
 
 @keyframes drawer-up { from { transform: translateY(100%); } }

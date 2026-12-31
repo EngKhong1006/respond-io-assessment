@@ -50,3 +50,11 @@
 .card--in-drawer .preview > * { height: 100%; padding: var(--space-3); mask-image: linear-gradient(black 75%, transparent); }
 /* Buttons fill the width like in a mobile app, with the main one on top. */
 .card--in-drawer .card__actions { flex-flow: column-reverse; align-items: stretch; gap: var(--space-1); }
+
+/* A drawer on a desktop is as tall as the screen, so the buttons stay at the bottom. */
+@media (min-width: 768px) {
+  .drawer .card { place-items: stretch; }
+  .drawer .card__box { grid-template-rows: auto 1fr; overflow: visible; }
+  .drawer .card__words { display: flex; flex-direction: column; align-self: stretch; padding-bottom: 0; }
+  .drawer .card__actions { position: sticky; bottom: 0; margin-top: auto; padding-block: var(--space-4); background: var(--color-surface); }
+}
