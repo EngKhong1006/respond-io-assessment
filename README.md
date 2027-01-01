@@ -323,8 +323,9 @@ It is one card in the code. Change a word once, and it changes on desktop and on
 
 ## 6. What I would do next
 
+- **Check the real numbers and behaviour.** Right now, my funnel is only a plan. I would set it up in Hotjar or a similar tool, to see how many people pick an AI Agent, how many finish setup, and where they stop.
+- **Reach people who already have messages.** My card only shows when the Inbox is empty. Once a message comes in, the user would not see it. I would find another way to show AI Agent to them, such as a small tip after they reply by hand.
 - Test it with new small-business owners, and check if they understand the 3 templates.
-- Use the Hotjar funnel from Task 1 to see how many people choose one and finish setup.
 - Show what happens when a customer asks about something else, and AI Agent passes the chat to a person.
 
 ---
