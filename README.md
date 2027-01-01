@@ -54,7 +54,7 @@ I used the free trial as a new small-business owner, from sign-up to my first re
 **Where:** Channel Catalog → WhatsApp Business Platform (API) → Valid phone number
 
 **What goes wrong**
-- Personal WhatsApp and the WhatsApp Business app share one answer, so both see the same warning.
+- Personal WhatsApp and the WhatsApp Business app share one answer, so both groups land on the same page. Only personal users need to delete their account, but that warning comes first.
 - The warning says to delete your personal account first, or lose your chats if they are not backed up.
 - Meta's free number would avoid this, but it only shows if you say you have no number.
 
